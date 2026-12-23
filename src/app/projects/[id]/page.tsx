@@ -1,18 +1,1 @@
-import { projects } from "@/data/content";
-import { notFound } from "next/navigation";
-import { ProjectDetail } from "@/components/ProjectDetail";
-
-export function generateStaticParams() {
-  return projects.map((p) => ({ id: p.id }));
-}
-
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
-  const project = projects.find((p) => p.id === id);
-  if (!project) notFound();
-  return <ProjectDetail project={project} />;
-}
+import {archive} from '@/data/archive';import {notFound} from 'next/navigation';import Link from 'next/link';export function generateStaticParams(){return archive.map(e=>({id:e.id}))}export default async function Project({params}:{params:Promise<{id:string}>}){const {id}=await params;const e=archive.find(x=>x.id===id);if(!e)notFound();return <article className="archive-section detail-v2"><Link href="/work">← Archive</Link><p className="kicker">{e.kind} / {e.date} / {e.status}</p><h1>{e.title}</h1><p className="lead-v2">{e.summary}</p><h2>Overview</h2><p>{e.detail}</p><h2>Tools</h2><p>{e.tools}</p><h2>Related entries</h2>{archive.filter(x=>x.id!==id&&x.kind===e.kind).map(x=><p key={x.id}><Link href={'/projects/'+x.id}>{x.title} ↗</Link></p>)}</article>}

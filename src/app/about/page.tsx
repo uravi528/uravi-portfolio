@@ -1,7 +1,1 @@
-import { redirect } from "next/navigation";
-
-// About now lives as a section on the home page (see AboutSection).
-// This route stays only so old links/bookmarks still land somewhere sensible.
-export default function AboutRedirect() {
-  redirect("/#about");
-}
+import Link from 'next/link';export default function About(){return <article className="archive-section detail-v2"><p className="kicker">BEHIND THE ARCHIVE</p><h1>I'm Uravi.</h1><p className="lead-v2">I explore cybersecurity, creative technology and community-driven projects.</p><p>I'm completing a B.S. in Cybersecurity at SUNY Canton, with expected graduation in May 2027. My interests include digital investigations, security operations and AI security.</p><p>Outside technical work, I enjoy photography, interactive storytelling and building tools that help my community.</p><Link href="/profile">Professional profile ↗</Link></article>}
