@@ -5,7 +5,7 @@ import styles from './about.module.css';
 const experiences = [
   {
     number: '01',
-    period: 'May 2023 — August 2023',
+    period: 'May 2023 - August 2023',
     organization: 'Serenemind',
     role: 'Instructor',
     category: 'Education / Communication',
@@ -22,7 +22,7 @@ const experiences = [
   },
   {
     number: '02',
-    period: 'March 2023 — February 2024',
+    period: 'March 2023 - February 2024',
     organization: 'AigoLearning',
     role: 'Assistant Instructor',
     category: 'Education / Programming',
@@ -39,7 +39,7 @@ const experiences = [
   },
   {
     number: '03',
-    period: 'Undergraduate — May 2027 expected',
+    period: 'Undergraduate: May 2027 expected',
     organization: 'SUNY Canton',
     role: 'B.S. Cybersecurity',
     category: 'Education / Investigation',
@@ -58,7 +58,7 @@ const experiences = [
   },
   {
     number: '04',
-    period: 'February 2026 — October 2026',
+    period: 'February 2026 - October 2026',
     organization: 'Handshake AI',
     role: 'AI Model Testing Intern',
     category: 'Artificial Intelligence / Evaluation',
