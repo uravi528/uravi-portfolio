@@ -1,10 +1,10 @@
-
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { archive, getProject } from '@/data/archive';
 import ProjectPreview from '@/components/ProjectPreview';
+import ProjectEvidence from '@/components/ProjectEvidence';
 import styles from './project.module.css';
 
 type PageProps = {
@@ -326,48 +326,54 @@ export default async function ProjectPage({
     projectIndex + 1
   ).padStart(2, '0');
 
-  const chapters = [
-    {
-      id: 'overview',
-      label: 'Overview'
-    },
-    {
-      id: 'development',
-      label: 'The process'
-    },
-    {
-      id: 'architecture',
-      label: 'Architecture'
-    },
-    {
-      id: 'experience',
-      label: 'Explore the project'
-    },
-    {
-      id: 'technical',
-      label: 'Technical details'
-    },
-    {
-      id: 'responsibility',
-      label: 'Design & responsibility'
-    },
-    {
-      id: 'reflection',
-      label: 'Personal reflection'
-    },
-    {
-      id: 'lessons',
-      label: 'What I learned'
-    },
-    {
-      id: 'limitations',
-      label: 'Limitations'
-    },
-    {
-      id: 'next',
-      label: 'What comes next'
-    }
-  ];
+ 
+const chapters = [
+  {
+    id: 'overview',
+    label: 'Overview'
+  },
+  {
+    id: 'development',
+    label: 'The process'
+  },
+  {
+    id: 'architecture',
+    label: 'Architecture'
+  },
+  {
+    id: 'experience',
+    label: 'Explore the project'
+  },
+  {
+    id: 'technical',
+    label: 'Technical details'
+  },
+  {
+    id: 'evidence',
+    label: 'Development evidence'
+  },
+  {
+    id: 'responsibility',
+    label: 'Design & responsibility'
+  },
+  {
+    id: 'reflection',
+    label: 'Personal reflection'
+  },
+  {
+    id: 'lessons',
+    label: 'What I learned'
+  },
+  {
+    id: 'limitations',
+    label: 'Limitations'
+  },
+  {
+    id: 'next',
+    label: 'What comes next'
+  }
+];
+
 
   return (
     <main className={styles.projectPage}>
@@ -637,11 +643,24 @@ export default async function ProjectPage({
             </div>
           </section>
 
-          <section
-            id="responsibility"
-            className={styles.section}
-          >
-            <SectionLabel number="06">
+         
+<section
+  id="evidence"
+  className={styles.section}
+>
+  <SectionLabel number="06">
+    DEVELOPMENT EVIDENCE
+  </SectionLabel>
+
+  <ProjectEvidence id={project.id} />
+</section>
+
+<section
+  id="responsibility"
+  className={styles.section}
+>
+
+            <SectionLabel number="07">
               DESIGN & RESPONSIBILITY
             </SectionLabel>
 
@@ -676,7 +695,7 @@ export default async function ProjectPage({
             id="reflection"
             className={styles.section}
           >
-            <SectionLabel number="07">
+            <SectionLabel number="08">
               A PERSONAL NOTE
             </SectionLabel>
 
@@ -705,7 +724,7 @@ export default async function ProjectPage({
             id="lessons"
             className={styles.section}
           >
-            <SectionLabel number="08">
+            <SectionLabel number="09">
               TAKEAWAYS
             </SectionLabel>
 
@@ -733,7 +752,7 @@ export default async function ProjectPage({
             id="limitations"
             className={styles.section}
           >
-            <SectionLabel number="09">
+            <SectionLabel number="10">
               TRANSPARENCY
             </SectionLabel>
 
@@ -760,7 +779,7 @@ export default async function ProjectPage({
             id="next"
             className={styles.section}
           >
-            <SectionLabel number="10">
+            <SectionLabel number="11">
               CONTINUING THE JOURNEY
             </SectionLabel>
 
