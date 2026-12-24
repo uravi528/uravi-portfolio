@@ -1,0 +1,185 @@
+[
+  {
+    "id": "001",
+    "title": "What a file leaves behind.",
+    "category": "Cybersecurity",
+    "format": "Lab notes",
+    "date": "December 2026",
+    "summary": "A file is more than its visible contents. What can its surrounding artifacts tell us, and where should an investigation stop drawing conclusions?",
+    "tags": [
+      "Digital forensics",
+      "SHA-256",
+      "PowerShell",
+      "Evidence"
+    ],
+    "sections": [
+      {
+        "title": "The question",
+        "text": "I wanted to understand how ordinary system activity could become useful evidence. Rather than starting with a specialized forensic application, I explored the information already available through the operating system."
+      },
+      {
+        "title": "The experiment",
+        "text": "In a controlled local file-transfer exercise, I examined command history, file timestamps, network connections and file integrity. Each artifact offered a different perspective on the same activity.",
+        "code": "Get-FileHash \".\\Downloads\\Retrieved.txt\" -Algorithm SHA256\n\nGet-History\n\nGet-NetTCPConnection -LocalPort 8765"
+      },
+      {
+        "title": "What surprised me",
+        "text": "A matching hash answers a very specific question about file contents. It does not tell me who transferred the file, why they transferred it or whether the activity was authorized. Those questions require additional evidence."
+      },
+      {
+        "title": "Where this goes next",
+        "text": "I want to explore how investigators preserve artifacts, establish timelines and communicate uncertainty without losing the meaning of their findings."
+      }
+    ],
+    "takeaway": "Evidence becomes more meaningful when its limitations are understood.",
+    "related": "/projects/digital-investigations",
+    "references": [
+      {
+        "title": "NIST — Guide to Integrating Forensic Techniques into Incident Response",
+        "url": "https://csrc.nist.gov/pubs/sp/800/86/final"
+      },
+      {
+        "title": "Microsoft — Get-FileHash",
+        "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash"
+      }
+    ]
+  },
+  {
+    "id": "002",
+    "title": "Why does encryption need trust?",
+    "category": "Cybersecurity",
+    "format": "Technical exploration",
+    "date": "December 2026",
+    "summary": "HTTPS is often described as a secure connection. Configuring certificates made me question what that actually means.",
+    "tags": [
+      "PKI",
+      "HTTPS",
+      "Identity",
+      "Infrastructure"
+    ],
+    "sections": [
+      {
+        "title": "Beyond the padlock",
+        "text": "It is easy to associate HTTPS with safety. But an encrypted connection and a trustworthy identity are not exactly the same thing."
+      },
+      {
+        "title": "Learning through configuration",
+        "text": "Working with IIS, self-signed certificates and HTTPS bindings helped me understand how a server presents its identity and how a client evaluates that identity."
+      },
+      {
+        "title": "A distinction worth remembering",
+        "text": "A certificate can support authentication of a server. It does not guarantee that the website is harmless or that the organization operating it deserves my trust."
+      },
+      {
+        "title": "The bigger question",
+        "text": "This experience made me more interested in identity management and the systems that determine who or what is trusted."
+      }
+    ],
+    "takeaway": "Trust is something a system must establish, not something encryption automatically provides.",
+    "related": "/projects/windows-pki",
+    "references": [
+      {
+        "title": "RFC 8446 — The TLS 1.3 Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+      }
+    ]
+  },
+  {
+    "id": "003",
+    "title": "Can a system define who you are?",
+    "category": "Creative technology",
+    "format": "Reflection",
+    "date": "December 2026",
+    "summary": "An interactive story became a way to explore the relationship between identity, choice and the systems that interpret our behavior.",
+    "tags": [
+      "Electronic literature",
+      "Identity",
+      "Human interaction",
+      "Twine"
+    ],
+    "sections": [
+      {
+        "title": "Where the thought began",
+        "text": "While developing an undefined thread, I became interested in the contradiction between not wanting to define something and creating a system that gradually defines the reader."
+      },
+      {
+        "title": "The invisible connection",
+        "text": "The red thread represents a connection that may not be immediately visible. Its significance develops as the reader moves through the experience."
+      },
+      {
+        "title": "Technology as expression",
+        "text": "Disappearing choices, unexpected transitions and changing interfaces allowed the system itself to become part of the narrative rather than simply displaying it."
+      },
+      {
+        "title": "A question beyond the story",
+        "text": "What happens when the systems we interact with begin interpreting us through our choices? How much of that interpretation actually represents who we are?"
+      }
+    ],
+    "takeaway": "Technology can be a medium for asking questions, not just answering them.",
+    "related": "/projects/undefined-thread"
+  },
+  {
+    "id": "004",
+    "title": "Building for people, not features.",
+    "category": "Technology",
+    "format": "Development reflection",
+    "date": "December 2026",
+    "summary": "Developing a community application taught me that a technically functional feature is not necessarily a useful one.",
+    "tags": [
+      "Accessibility",
+      "Automation",
+      "Human-centered design",
+      "Development"
+    ],
+    "sections": [
+      {
+        "title": "The original problem",
+        "text": "Information already existed in spreadsheets, but accessing it was not always convenient for the people who needed it. I wanted to make that experience simpler."
+      },
+      {
+        "title": "When the project grew",
+        "text": "The application expanded from its original purpose into reminders, individual goals and additional tools. I enjoyed discovering what was possible, but that did not mean every feature was necessary."
+      },
+      {
+        "title": "A different perspective",
+        "text": "As the developer, I understood how everything worked. Someone opening the application for the first time did not share that understanding. Documentation and introduction became part of the experience."
+      },
+      {
+        "title": "What I would change",
+        "text": "I would spend more time understanding existing user routines, sketching workflows and testing a smaller initial version before expanding its functionality."
+      }
+    ],
+    "takeaway": "A feature has value when it serves a person, not simply because it exists.",
+    "related": "/projects/community-portal"
+  },
+  {
+    "id": "005",
+    "title": "Knowing when not to draw a conclusion.",
+    "category": "Cybersecurity",
+    "format": "Research reflection",
+    "date": "December 2026",
+    "summary": "A network analysis project reminded me that interpreting data responsibly sometimes means acknowledging what it cannot tell us.",
+    "tags": [
+      "Networking",
+      "Data analysis",
+      "Research",
+      "Critical thinking"
+    ],
+    "sections": [
+      {
+        "title": "Working with observations",
+        "text": "My network behavior project combined live connectivity diagnostics with a separate supplied dataset of 300 traffic records."
+      },
+      {
+        "title": "What the numbers showed",
+        "text": "TCP represented 211 records, UDP represented 71 and ICMP represented 18. The dataset also showed changes in recorded byte volume across time intervals."
+      },
+      {
+        "title": "What the numbers did not show",
+        "text": "Protocol counts alone could not establish which applications generated the traffic. Changes in recorded volume did not independently prove congestion or malicious activity."
+      }
+    ],
+    "takeaway": "The strength of a conclusion should never exceed the strength of its evidence.",
+    "related": "/projects/network-analysis"
+  }
+]
