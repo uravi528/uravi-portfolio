@@ -28,7 +28,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-cream">
         <Nav />
         <Fingerprint />
-        <main className="flex-1">{children}</main>
+        <main tabIndex={-1} id="main" className="flex-1">{children}</main>
         <footer className="border-t border-line px-4 sm:px-8 py-8 max-w-5xl mx-auto w-full">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 font-body text-sm text-ink-soft">
             <p>Uravi Patel · An ongoing collection</p>
