@@ -1,0 +1,6 @@
+import {createHmac,timingSafeEqual} from 'node:crypto';
+export function configured(){return Boolean(process.env.STUDIO_PASSWORD&&process.env.STUDIO_SECRET&&process.env.TURSO_URL&&process.env.TURSO_TOKEN&&process.env.STUDIO_SECRET.length>=32&&process.env.STUDIO_PASSWORD.length>=16)}
+export function equal(a:string,b:string){const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)}
+export function sign(s:string){return createHmac('sha256',process.env.STUDIO_SECRET||'').update(s).digest('hex')}
+export function valid(token:string){const [expiry,sig]=token.split('.');return configured()&&Number(expiry)>Date.now()&&equal(sig||'',sign(expiry))}
+export async function sql(q:string,args:string[]=[]){const url=process.env.TURSO_URL!.replace(/^libsql:/,'https:').replace(/\/$/,'');const r=await fetch(url+'/v2/pipeline',{method:'POST',headers:{Authorization:'Bearer '+process.env.TURSO_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({requests:[{type:'execute',stmt:{sql:q,args:args.map(value=>({type:'text',value}))}},{type:'close'}]}),cache:'no-store'});if(!r.ok)throw Error('Storage unavailable');const d=await r.json();if(d.results?.[0]?.type!=='ok')throw Error('Storage error');return d.results[0].response.result.rows as {value:string}[][]}

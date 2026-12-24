@@ -1,3 +1,1 @@
-'use client';
-import {useEffect,useState} from 'react';
-export default function NameReveal(){const name='Uravi Patel';const [step,S]=useState(name.length);useEffect(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('motion')==='off')return;let i=0;S(0);const t=setInterval(()=>{S(++i);if(i>=name.length)clearInterval(t)},105);return()=>clearInterval(t)},[]);return <h1 className="name-reveal" aria-label={name}>{Array.from(name).map((c,i)=><span key={i} aria-hidden="true" className={i>=step?'binary-letter':''}>{c===' '?' ':i<step?c:c.charCodeAt(0).toString(2).padStart(8,'0')}</span>)}</h1>}
+export default function NameReveal(){return <h1 className="name-reveal"><span>Uravi</span> <span>Patel</span></h1>}
