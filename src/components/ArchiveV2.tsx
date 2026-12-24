@@ -1,3 +1,282 @@
-'use client';import {useState} from 'react';import Link from 'next/link';import {archive} from '@/data/archive';import Doodle from './Doodle';
-export function Art({id}:{id:string}){return <div className={'project-art art-'+id}>{id==='nyikm-bot'?<div className="telegram-art"><header>‹　NYIKM <small>bot · sample</small></header><p>Welcome back! What would you like to explore?</p><div>My attendance　　92%</div><div>Reading goals　　5 pages</div><div>Daily reflection</div><div>Practice　　↗</div></div>:id==='undefined-thread'?<div className="thread-art"><svg viewBox="0 0 400 240"><path d="M-20 180 C80 -80 300 350 245 70 S40 10 130 180 S360 0 420 110" stroke="#b52536" fill="none" strokeWidth="2"/></svg><span>an undefined<br/>thread.</span></div>:id==='hueman-gallery'?<img src="/hueman.webp" alt="Hueman gallery identity"/>:id==='network-analysis'?<div className="network-art"><small>300 records / protocol distribution</small>{[['TCP',70.33],['UDP',23.67],['ICMP',6]].map(([n,v])=><div key={n}><span>{n} {v}%</span><i style={{width:v+'%'}}/></div>)}</div>:<div className="trust-art"><span>Root CA</span><b>↓</b><span>Server certificate</span><b>↓</b><span>HTTPS / browser trust</span></div>}</div>}
-export function ArchiveV2({featured=false}:{featured?:boolean}){const [view,V]=useState('Grid');const [filter,F]=useState('All');return <section className="archive-section"><div className="section-head"><div><p className="kicker">Selected work</p><h2>The Archive.</h2></div>{featured?<Link className="editorial-link" href="/work">All work</Link>:<Doodle kind="work"/>}</div>{!featured&&<div className="filters">{['Grid','Index'].map(v=><button key={v} aria-pressed={view===v} onClick={()=>V(v)}>{v}</button>)}{['All','Security','Technology','Creative','Photography'].map(v=><button key={v} aria-pressed={filter===v} onClick={()=>F(v)}>{v}</button>)}</div>}<div className={view==='Grid'?'editorial-grid':'editorial-index'}>{archive.filter(x=>filter==='All'||x.kind===filter).slice(0,featured?4:undefined).map(e=><Link className="project-entry" key={e.id} href={'/projects/'+e.id}>{view==='Grid'&&<Art id={e.id}/>}<div className="project-caption"><div><h3>{e.title}</h3><p>{e.summary}</p></div><small>{e.date}</small></div></Link>)}</div></section>}
+
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { archive } from '@/data/archive';
+import styles from './ArchiveV2.module.css';
+
+export function Art({ id }: { id: string }) {
+  return (
+    <div className={`${styles.art} ${styles[id] || ''}`}>
+
+      {id === 'nyikm-bot' ? (
+        <div className={styles.botArt}>
+          <div className={styles.artHeader}>
+            NYIKM / SYSTEM ARCHITECTURE
+          </div>
+
+          <div className={styles.diagram}>
+            <div>Telegram Bot API</div>
+            <span>↕</span>
+            <div>Google Apps Script</div>
+            <span>↕</span>
+            <div>Google Sheets</div>
+          </div>
+
+          <div className={styles.artFooter}>
+            AUTOMATION / SYSTEM DESIGN
+          </div>
+        </div>
+
+      ) : id === 'undefined-thread' ? (
+        <div className={styles.threadArt}>
+          <svg
+            viewBox="0 0 400 260"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <path
+              d="M-20 180 C80 -80 300 350 245 70
+                 S40 10 130 180 S360 0 420 110"
+              stroke="#a52838"
+              fill="none"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M0 70 C130 240 180 -30 400 210"
+              stroke="#a52838"
+              fill="none"
+              strokeWidth="0.8"
+            />
+          </svg>
+
+          <div className={styles.threadTitle}>
+            <small>AN INTERACTIVE NARRATIVE</small>
+            <span>an undefined</span>
+            <em>thread.</em>
+          </div>
+        </div>
+
+      ) : id === 'hueman-gallery' ? (
+        <div className={styles.huemanArt}>
+          <img
+            src="/identity/camera.webp"
+            alt="Photography self-portrait"
+            loading="lazy"
+          />
+          <div>HUEMAN / MIXOFUS</div>
+        </div>
+
+      ) : id === 'network-analysis' ? (
+        <div className={styles.networkArt}>
+          <div className={styles.artHeader}>
+            NETWORK BEHAVIOR ANALYSIS
+          </div>
+
+          <small>300 records / protocol distribution</small>
+
+          {[
+            { name: 'TCP', value: 70.33 },
+            { name: 'UDP', value: 23.67 },
+            { name: 'ICMP', value: 6 }
+          ].map(({ name, value }) => (
+            <div className={styles.protocol} key={name}>
+              <div>
+                <span>{name}</span>
+                <span>{value}%</span>
+              </div>
+
+              <div className={styles.track}>
+                <i style={{ width: `${value}%` }} />
+              </div>
+            </div>
+          ))}
+
+          <div className={styles.artFooter}>
+            TRAFFIC / PATTERNS / ANALYSIS
+          </div>
+        </div>
+
+      ) : (
+        <div className={styles.genericArt}>
+          <span>UP / PROJECT ARCHIVE</span>
+
+          <div className={styles.archiveSymbol}>
+            {'{ }'}
+          </div>
+
+          <small>
+            {id.replace(/-/g, ' ').toUpperCase()}
+          </small>
+        </div>
+      )}
+
+      <span className={styles.previewLabel}>
+        PROJECT ILLUSTRATION
+      </span>
+    </div>
+  );
+}
+
+export function ArchiveV2({
+  featured = false
+}: {
+  featured?: boolean
+}) {
+  const [view, setView] = useState('Grid');
+  const [filter, setFilter] = useState('All');
+  const [search, setSearch] = useState('');
+
+  const categories = [
+    'All',
+    ...Array.from(new Set(archive.map(item => item.kind)))
+  ];
+
+  const projects = archive.filter(item => {
+    const matchesCategory =
+      filter === 'All' || item.kind === filter;
+
+    const matchesSearch = [
+      item.title,
+      item.summary,
+      item.kind
+    ].join(' ').toLowerCase()
+      .includes(search.toLowerCase());
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const displayed = featured
+    ? projects.slice(0, 4)
+    : projects;
+
+  return (
+    <section className={styles.archive}>
+
+      <header className={styles.header}>
+        <div>
+          <p className={styles.eyebrow}>
+            {featured ? 'SELECTED WORK' : 'UP / PROJECT ARCHIVE'}
+          </p>
+
+          <h2>
+            Things I&apos;ve built,
+            <br />
+            <em>broken & figured out.</em>
+          </h2>
+
+          <p className={styles.description}>
+            An ongoing collection of investigations,
+            experiments and ideas brought to life.
+          </p>
+        </div>
+
+        {featured && (
+          <Link href="/work" className={styles.allWork}>
+            Explore the archive ↗
+          </Link>
+        )}
+      </header>
+
+      {!featured && (
+        <div className={styles.controls}>
+
+          <div className={styles.toolbar}>
+            <input
+              type="search"
+              aria-label="Search projects"
+              placeholder="Find something..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+            />
+
+            <div className={styles.viewToggle}>
+              {['Grid', 'Index'].map(option => (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={view === option}
+                  onClick={() => setView(option)}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className={styles.filters}>
+            {categories.map(category => (
+              <button
+                type="button"
+                key={category}
+                aria-pressed={filter === category}
+                onClick={() => setFilter(category)}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          <p className={styles.resultCount} aria-live="polite">
+            {projects.length} PROJECTS FOUND
+          </p>
+
+        </div>
+      )}
+
+      <div className={
+        view === 'Grid' ? styles.grid : styles.index
+      }>
+        {displayed.map((project, index) => (
+          <Link
+            href={`/projects/${project.id}`}
+            className={styles.project}
+            key={project.id}
+          >
+            {view === 'Grid' && (
+              <Art id={project.id} />
+            )}
+
+            <div className={styles.projectBody}>
+
+              <div className={styles.projectMeta}>
+                <span>
+                  {String(index + 1).padStart(2, '0')}
+                  {' / '}
+                  {project.kind}
+                </span>
+                <span>{project.date}</span>
+              </div>
+
+              <div className={styles.projectTitle}>
+                <h3>{project.title}</h3>
+                <span aria-hidden="true">↗</span>
+              </div>
+
+              <p>{project.summary}</p>
+
+              <span className={styles.caseStudy}>
+                View case study
+              </span>
+
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      {displayed.length === 0 && (
+        <div className={styles.empty}>
+          <h3>No matching projects.</h3>
+          <button onClick={() => {
+            setSearch('');
+            setFilter('All');
+          }}>
+            Reset filters
+          </button>
+        </div>
+      )}
+
+    </section>
+  );
+}
