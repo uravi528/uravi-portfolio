@@ -1,3 +1,93 @@
-'use client';import {useEffect,useState} from 'react';import Link from 'next/link';
-type Entry={date:string;title:string;body:string};type Data={entries:Entry[];progress:Record<string,string>};const empty:Data={entries:[],progress:{}};const questions=['AI security','Authorized testing','SOC training','Browser labs','Wi-Fi and VPN','Home lab','Keylogger behavior','Digital privacy','OSINT','Firewalls','Network isolation','Recovery sites','Kali Linux','IoT security'];
-export default function Studio(){const [data,D]=useState<Data>(empty),[auth,A]=useState(false),[message,M]=useState('Connecting…'),[password,P]=useState(''),[tab,T]=useState('Journal'),[title,H]=useState(''),[body,B]=useState('');async function load(){const r=await fetch('/api/studio');const j=await r.json();A(r.ok);M(r.ok?'':j.error);if(r.ok&&j.data)D(j.data)}useEffect(()=>{load().catch(()=>M('Connection unavailable'))},[]);async function post(payload:unknown){const r=await fetch('/api/studio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const j=await r.json();M(r.ok?'Saved':j.error);return r.ok}async function save(next:Data){if(await post({action:'save',data:next}))D(next)}return <article className="studio-room"><aside><Link href="/">UP / Studio</Link>{['Journal','Research log','Archive'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>T(t)}>{t}</button>)}{auth&&<button onClick={async()=>{await post({action:'logout'});A(false);D(empty);H('');B('')}}>Sign out</button>}</aside><div className="studio-main"><p className="kicker">Your private workspace</p><h1>Hello, Uravi.</h1><p>What are we figuring out today?</p>{!auth?<form onSubmit={async e=>{e.preventDefault();if(await post({action:'login',password})){P('');await load()}}}><label>Owner password<input type="password" value={password} onChange={e=>P(e.target.value)} required/></label><button>Sign in</button></form>:tab==='Journal'?<><h2>Today’s thoughts</h2><input placeholder="Title" value={title} onChange={e=>H(e.target.value)}/><textarea rows={12} placeholder="What did I learn today?" value={body} onChange={e=>B(e.target.value)}/><button disabled={!body.trim()} onClick={async()=>{await save({...data,entries:[{date:new Date().toISOString(),title,body},...data.entries]})}}>Save private entry</button></>:tab==='Research log'?<>{questions.map(q=><label className="research-row" key={q}>{q}<select value={data.progress[q]||'Planned'} onChange={e=>save({...data,progress:{...data.progress,[q]:e.target.value}})}>{['Planned','Researching','Testing','Documented'].map(v=><option key={v}>{v}</option>)}</select></label>)}</>:<>{data.entries.map((e,i)=><details key={i}><summary>{e.title||'Untitled'} · {e.date.slice(0,10)}</summary><p style={{whiteSpace:'pre-wrap'}}>{e.body}</p></details>)}</>}<p role="status">{message}</p></div></article>}
+
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Github, LockKeyhole } from 'lucide-react';
+import { requireOwner, signIn, signOut } from '@/auth';
+import StudioWorkspace from '@/components/StudioWorkspace';
+import styles from './studio.module.css';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Private Studio | Uravi Patel',
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+export default async function StudioPage() {
+  const session = await requireOwner();
+
+  if (!session) {
+    return (
+      <main className={styles.loginPage}>
+        <div className={styles.loginCard}>
+          <Link href="/" className={styles.brand}>
+            UP / STUDIO
+          </Link>
+
+          <div className={styles.lock}>
+            <LockKeyhole size={30} />
+          </div>
+
+          <span className={styles.eyebrow}>
+            PRIVATE WORKSPACE
+          </span>
+
+          <h1>Behind the archive.</h1>
+
+          <p>
+            A personal space for unfinished ideas,
+            ongoing experiments, reflections
+            and everything in between.
+          </p>
+
+          <form
+            action={async () => {
+              'use server';
+
+              await signIn('github', {
+                redirectTo: '/studio',
+              });
+            }}
+          >
+            <button
+              type="submit"
+              className={styles.loginButton}
+            >
+              <Github size={20} />
+              Continue with GitHub
+            </button>
+          </form>
+
+          <small>
+            Access is restricted to the
+            authorized portfolio owner.
+          </small>
+
+          <Link
+            href="/"
+            className={styles.backLink}
+          >
+            Return to portfolio
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <StudioWorkspace
+      ownerName={session.user?.name || 'Uravi'}
+      ownerImage={session.user?.image || null}
+      logoutAction={async () => {
+        'use server';
+
+        await signOut({
+          redirectTo: '/studio',
+        });
+      }}
+    />
+  );
+}
