@@ -1,4 +1,48 @@
-import {NextRequest,NextResponse} from 'next/server';import {configured,equal,sign,valid,sql} from '@/lib/studio';
-export const runtime='nodejs';const response=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{'Cache-Control':'no-store'}});
-export async function GET(r:NextRequest){if(!configured())return response({error:'Studio storage and authentication are not configured.'},503);if(!valid(r.cookies.get('up_studio')?.value||''))return response({error:'Sign in required'},401);try{await sql('CREATE TABLE IF NOT EXISTS studio (id TEXT PRIMARY KEY, body TEXT NOT NULL)');const rows=await sql('SELECT body FROM studio WHERE id = ?', ['owner']);return response({data:rows[0]?JSON.parse(rows[0][0].value):null})}catch{return response({error:'Storage unavailable'},503)}}
-export async function POST(r:NextRequest){if(!configured())return response({error:'Studio not configured'},503);if(r.headers.get('origin')!==new URL(r.url).origin)return response({error:'Invalid origin'},403);if(Number(r.headers.get('content-length')||0)>200000)return response({error:'Too large'},413);let b;try{const raw=await r.text();if(raw.length>200000)return response({error:'Too large'},413);b=JSON.parse(raw)}catch{return response({error:'Invalid request'},400)}if(b.action==='login'){if(typeof b.password!=='string'||!equal(b.password,process.env.STUDIO_PASSWORD!))return response({error:'Invalid credentials'},401);const expiry=String(Date.now()+8*3600000);const out=response({ok:true});out.cookies.set('up_studio',expiry+'.'+sign(expiry),{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'strict',path:'/',maxAge:28800});return out}if(!valid(r.cookies.get('up_studio')?.value||''))return response({error:'Sign in required'},401);if(b.action==='logout'){const out=response({ok:true});out.cookies.delete('up_studio');return out}if(b.action!=='save'||!b.data||typeof b.data!=='object')return response({error:'Invalid data'},400);try{await sql('CREATE TABLE IF NOT EXISTS studio (id TEXT PRIMARY KEY, body TEXT NOT NULL)');await sql('INSERT INTO studio(id,body) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body',['owner',JSON.stringify(b.data)]);return response({ok:true})}catch{return response({error:'Storage unavailable'},503)}}
+
+import { NextResponse } from 'next/server';
+import { requireOwner } from '@/auth';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+function response(data: unknown, status = 200) {
+  return NextResponse.json(data, {
+    status,
+    headers: {
+      'Cache-Control': 'no-store, private',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
+}
+
+export async function GET() {
+  try {
+    const session = await requireOwner();
+
+    if (!session) {
+      return response(
+        { error: 'Unauthorized' },
+        401
+      );
+    }
+
+    return response({
+      authenticated: true,
+      owner: {
+        name: session.user?.name || 'Uravi',
+        image: session.user?.image || null,
+      },
+      workspace: {
+        repository: 'uravi528/uravi-portfolio',
+        branch: 'main',
+        storage: 'repository',
+        journalStorage: 'local',
+      },
+    });
+  } catch {
+    return response(
+      { error: 'Studio temporarily unavailable' },
+      503
+    );
+  }
+}
