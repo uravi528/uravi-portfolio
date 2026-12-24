@@ -1,1 +1,448 @@
-.dialog{max-width:min(90vw,440px);background:#f6f1e8;color:#242323;border:1px solid #242323;padding:24px;box-shadow:8px 8px 0 #a52932}.dialog::backdrop{background:#15151599}.dialog header{font:12px monospace;border-bottom:1px solid;padding-bottom:10px}.dialog button{padding:9px 14px;border:1px solid;background:transparent;cursor:pointer}.dialog button:focus-visible{outline:3px solid #a52932}.small{font-size:12px}.name{display:flex;flex-wrap:wrap;gap:.35em;font-size:clamp(30px,7vw,100px);line-height:1.2}.word{display:inline-flex;gap:.08em}.key{display:inline-grid;place-items:center;width:.9em;height:1em;background:#eee9df;color:#252525;border:1px solid #aaa;border-radius:.12em;box-shadow:0 .09em 0 #777;font-family:monospace;animation:arrive .65s both;transition:transform .2s}.key:hover{transform:translateY(.08em);box-shadow:none}@keyframes arrive{from{opacity:0;transform:translateY(-.6em) rotate(-15deg)}to{opacity:1;transform:none}}.figure{margin:0;max-width:540px}.figure figcaption{font:12px monospace;padding:12px 0}.portrait{position:relative;overflow:hidden;aspect-ratio:3/4}.portrait img,.camera{width:100%;height:100%;object-fit:cover}.fragment{position:absolute;inset:0;background:url('/identity/portrait.webp') center/cover;clip-path:polygon(0 15%,100% 15%,100% 19%,0 19%,0 75%,100% 75%,100% 80%,0 80%);transform:translateX(12px);filter:grayscale(1);transition:opacity .5s;pointer-events:none}.portrait:hover .fragment{opacity:0}@media(prefers-reduced-motion:reduce){.key{animation:none;transition:none}.fragment{transition:none}}
+
+/* FULL SCREEN INTRODUCTION */
+.bootScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  isolation: isolate;
+  background: #101010;
+  color: #e9e6de;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: 'JetBrains Mono', monospace;
+  overflow: hidden;
+}
+
+.bootHeader {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #888;
+}
+
+.bootFooter {
+  position: absolute;
+  bottom: 28px;
+  left: 24px;
+  right: 24px;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #777;
+}
+
+.bootMessage {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.cursor {
+  animation: blink 0.65s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* RETRO SECURITY WINDOW */
+
+.warningWindow {
+  width: min(100%, 510px);
+  background: #d6d3ca;
+  color: #171717;
+  padding: 3px;
+  border: 2px solid;
+  border-color: #fff #777 #777 #fff;
+  box-shadow: 12px 12px 0 #000;
+  animation: windowAppear 0.22s ease-out both;
+}
+
+.windowTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #781f26;
+  color: #fff;
+  padding: 8px 12px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.warningContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 30px 22px 15px;
+}
+
+.warningIcon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #781f26;
+  color: #781f26;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.warningContent h2 {
+  font-family: Arial, sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: #171717;
+}
+
+.warningContent p {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  color: #333;
+}
+
+.warningDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 20px;
+  font-size: 9px;
+  color: #555;
+  letter-spacing: 0.5px;
+}
+
+.windowActions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 22px 20px;
+}
+
+.windowActions button {
+  background: #d6d3ca;
+  color: #171717;
+  border: 2px solid;
+  border-color: #fff #777 #777 #fff;
+  padding: 10px 18px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.windowActions button:hover {
+  background: #e9e5dc;
+}
+
+.windowActions button:active {
+  border-color: #777 #fff #fff #777;
+}
+
+.windowActions button:focus-visible {
+  outline: 2px dashed #781f26;
+  outline-offset: 3px;
+}
+
+.windowFooter {
+  padding: 9px 12px;
+  border-top: 1px solid #aaa;
+  font-size: 9px;
+  color: #555;
+}
+
+@keyframes windowAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* MECHANICAL KEYBOARD IDENTITY */
+
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(16px, 4vw, 55px);
+  width: 100%;
+  margin: 30px 0 35px;
+  perspective: 900px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.keyRow {
+  display: flex;
+  gap: clamp(5px, 1vw, 12px);
+}
+
+.keycap {
+  position: relative;
+  display: block;
+  width: clamp(46px, 6.4vw, 98px);
+  height: clamp(53px, 7.5vw, 110px);
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    #c9c3b5,
+    #a49e90 55%,
+    #777268
+  );
+  padding: 5px 6px 12px;
+  box-shadow:
+    0 7px 0 #59554e,
+    0 12px 14px #0003,
+    inset 0 1px 2px #fff8;
+  transform: translateY(-25px) rotateX(15deg);
+  opacity: 0;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+  cursor: default;
+}
+
+.keyboardActive .keycap {
+  animation: keyDrop 0.65s
+    cubic-bezier(0.18, 0.85, 0.32, 1.15)
+    backwards;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.keyTop {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: linear-gradient(
+    155deg,
+    #faf7ee,
+    #e8e3d7
+  );
+  color: #252320;
+  font-size: clamp(29px, 4.7vw, 68px);
+  font-weight: 600;
+  text-shadow: 0 1px 0 #fff;
+  box-shadow:
+    inset 0 2px 2px #fff,
+    inset 0 -2px 5px #bdb6a34d;
+}
+
+.keyIndex {
+  position: absolute;
+  bottom: 16px;
+  right: 10px;
+  color: #888176;
+  font-size: 7px;
+  letter-spacing: 0;
+}
+
+.keyboardActive .keycap:hover {
+  transform: translateY(-7px) rotateX(7deg);
+  box-shadow:
+    0 10px 0 #59554e,
+    0 18px 20px #0004;
+}
+
+.keyboardActive .keycap:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #59554e;
+}
+
+.keycap:hover .keyTop {
+  color: #982e38;
+}
+
+@keyframes keyDrop {
+  0% {
+    opacity: 0;
+    transform:
+      translate3d(0, -65px, 80px)
+      rotateX(45deg)
+      rotateZ(-8deg);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(6px) rotateX(-5deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FRAGMENTED HUMAN PORTRAIT */
+
+.portrait {
+  margin: 24px 0;
+  max-width: 380px;
+}
+
+.portraitFrame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #b7b0a3;
+}
+
+.portraitImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  filter: grayscale(0.8) contrast(1.05);
+  transition: filter 0.7s ease;
+}
+
+.fragmentOne,
+.fragmentTwo {
+  position: absolute;
+  inset: 0;
+  background-image: url('/identity/portrait.webp');
+  background-size: cover;
+  background-position: center 60%;
+  pointer-events: none;
+  transition:
+    transform 0.65s ease,
+    opacity 0.65s ease;
+}
+
+.fragmentOne {
+  clip-path: polygon(
+    0 65%, 100% 65%,
+    100% 72%, 0 72%
+  );
+  transform: translateX(12px);
+  filter: grayscale(1);
+}
+
+.fragmentTwo {
+  clip-path: polygon(
+    0 80%, 100% 80%,
+    100% 84%, 0 84%
+  );
+  transform: translateX(-16px);
+  filter: grayscale(1) contrast(1.5);
+}
+
+.portraitFrame:hover .portraitImage {
+  filter: none;
+}
+
+.portraitFrame:hover .fragmentOne,
+.portraitFrame:hover .fragmentTwo {
+  transform: translateX(0);
+  opacity: 0;
+}
+
+.portraitLabel {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  background: #171717;
+  color: #eee9df;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  padding: 8px 10px;
+}
+
+.portrait figcaption,
+.cameraPortrait figcaption {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+/* PHOTOGRAPHY */
+
+.cameraPortrait {
+  width: 100%;
+  max-width: 780px;
+  margin: 25px auto;
+}
+
+.cameraPortrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.65);
+  transition: filter 0.6s ease;
+}
+
+.cameraPortrait:hover img {
+  filter: saturate(1);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .keyboard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .keycap {
+    width: clamp(42px, 13vw, 68px);
+    height: clamp(52px, 15vw, 80px);
+  }
+
+  .keyTop {
+    font-size: clamp(28px, 9vw, 46px);
+  }
+
+  .warningContent {
+    gap: 12px;
+    padding: 22px 14px;
+  }
+
+  .warningContent h2 {
+    font-size: 18px;
+  }
+
+  .warningIcon {
+    width: 32px;
+    height: 32px;
+    font-size: 22px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .bootScreen *,
+  .keyboard *,
+  .portrait *,
+  .cameraPortrait * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .keyboardActive .keycap {
+    opacity: 1;
+    transform: none;
+  }
+}
