@@ -169,38 +169,61 @@ export function KeyboardName() {
   );
 }
 
+
 export function IdentityPortrait() {
+  const [revealed, setRevealed] = useState(false);
+
   return (
     <figure className={styles.portrait}>
-      <div className={styles.portraitFrame}>
+      <div
+        className={`${styles.portraitFrame} ${
+          revealed ? styles.revealed : ''
+        }`}
+      >
         <img
           src="/identity/portrait.webp"
-          alt="Uravi at sunrise overlooking the mountains"
+          alt="Uravi overlooking the mountains at sunrise"
           className={styles.portraitImage}
           loading="lazy"
         />
 
-        <div
-          className={styles.fragmentOne}
-          aria-hidden="true"
-        />
-
-        <div
-          className={styles.fragmentTwo}
-          aria-hidden="true"
-        />
+        <div className={styles.faceMask} aria-hidden="true">
+          {Array.from({ length: 8 }, (_, i) => (
+            <span
+              key={i}
+              className={styles.glitchStrip}
+              style={{
+                animationDelay: `${i * -0.21}s`,
+                transitionDelay: `${i * 70}ms`
+              }}
+            />
+          ))}
+        </div>
 
         <div className={styles.portraitLabel}>
-          HUMAN / 001
+          {revealed ? 'IDENTITY REVEALED' : 'IDENTITY / ENCRYPTED'}
         </div>
       </div>
 
+      <button
+        type="button"
+        className={styles.revealButton}
+        aria-expanded={revealed}
+        onClick={() => setRevealed(!revealed)}
+      >
+        {revealed ? 'Conceal identity' : 'Reveal identity'}
+        <span aria-hidden="true">↗</span>
+      </button>
+
       <figcaption>
-        An identity beyond the interface.
+        {revealed
+          ? 'There is always a human behind the screen.'
+          : 'An identity beyond the interface.'}
       </figcaption>
     </figure>
   );
 }
+
 
 export function CameraPortrait() {
   return (
