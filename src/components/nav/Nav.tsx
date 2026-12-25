@@ -46,6 +46,7 @@ export function Nav() {
 
   function toggleTheme() {
     const next = !dark;
+
     setDark(next);
 
     document.documentElement.dataset.theme =
@@ -59,6 +60,7 @@ export function Nav() {
 
   function toggleMotion() {
     const next = !quiet;
+
     setQuiet(next);
 
     document.documentElement.dataset.motion =
@@ -82,13 +84,12 @@ export function Nav() {
       <header
         className={styles.header}
         onKeyDown={event => {
-          if (event.key === 'Escape') {
+          if (event.key === 'Escape' && menu) {
             setMenu(false);
 
-            const toggle =
-              document.getElementById('mobile-menu-toggle');
-
-            toggle?.focus();
+            document
+              .getElementById('mobile-menu-toggle')
+              ?.focus();
           }
         }}
       >
@@ -102,7 +103,24 @@ export function Nav() {
             aria-label="Uravi Patel, home"
             onClick={() => setMenu(false)}
           >
-            UP<span>.</span>
+            <svg
+              viewBox="0 0 50 50"
+              width="42"
+              height="42"
+              fill="none"
+              stroke="var(--portfolio-accent, #b32639)"
+              strokeWidth="2"
+              aria-hidden="true"
+              focusable="false"
+              style={{
+                display: 'block',
+                overflow: 'visible',
+              }}
+            >
+              <path
+                d="M3 4 C20 0 0 39 17 39 C34 39 14 5 31 5 C51 5 49 25 31 25 L31 46"
+              />
+            </svg>
           </Link>
 
           <button
