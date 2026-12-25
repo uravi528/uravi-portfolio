@@ -221,3 +221,236 @@ img, video, svg {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================
+   HOMEPAGE — PERSONAL PORTFOLIO
+   ========================================= */
+
+.home-hero {
+  min-height: 85svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(45px, 7vw, 100px);
+  position: relative;
+}
+
+.home-hero-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--portfolio-sans);
+  font-size: 13px;
+  color: var(--portfolio-muted);
+}
+
+.home-keyboard {
+  width: 100%;
+  margin-block: clamp(35px, 6vw, 85px) 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.home-portfolio-word {
+  font-family: var(--portfolio-code);
+  font-size: 12px;
+  letter-spacing: .35em;
+  text-align: center;
+  color: var(--portfolio-muted);
+  margin-bottom: 45px;
+  animation: portfolioAppear 1s ease both;
+}
+
+.home-statement {
+  font-family: var(--portfolio-sans);
+  font-size: clamp(38px, 6vw, 92px);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: 1.12;
+  max-width: 1150px;
+  text-wrap: balance;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.home-statement span {
+  display: inline-block;
+  position: relative;
+}
+
+.word-curiosity {
+  color: var(--portfolio-accent);
+}
+
+.word-creativity {
+  background-image: linear-gradient(
+    transparent 70%,
+    #d9b96366 70%,
+    #d9b96366 96%,
+    transparent 96%
+  );
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  animation: highlightWord 1.2s .5s ease forwards;
+}
+
+.word-purpose {
+  font-weight: 650;
+}
+
+@keyframes highlightWord {
+  to { background-size: 100% 100%; }
+}
+
+@keyframes portfolioAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+    letter-spacing: .6em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: .35em;
+  }
+}
+
+.home-availability {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 38px;
+  font-size: 12px;
+  color: var(--portfolio-muted);
+}
+
+.availability-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #668c67;
+  flex-shrink: 0;
+}
+
+.home-work {
+  padding-block: 25px;
+}
+
+.home-about {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(35px, 8vw, 130px);
+}
+
+.home-portrait {
+  min-width: 0;
+}
+
+.home-about-copy h2 {
+  margin-bottom: 32px;
+}
+
+.home-about-copy h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.home-about-copy p {
+  margin-bottom: 16px;
+}
+
+.home-about-copy .portfolio-link {
+  margin-top: 16px;
+}
+
+.home-notes {
+  border-top: 1px solid var(--portfolio-line);
+}
+
+.home-note-list {
+  margin-block: 40px;
+}
+
+.home-note-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--portfolio-line);
+  transition: color .2s ease;
+}
+
+.home-note-list a:hover {
+  color: var(--portfolio-accent);
+}
+
+.home-note-list a span {
+  font-size: clamp(18px, 2.5vw, 28px);
+  font-weight: 450;
+  letter-spacing: -.035em;
+}
+
+.home-note-list small {
+  font-size: 12px;
+  color: var(--portfolio-muted);
+  text-align: right;
+}
+
+.home-contact {
+  border-top: 1px solid var(--portfolio-line);
+}
+
+.home-contact h2 {
+  font-size: clamp(65px, 12vw, 160px);
+  margin-bottom: 25px;
+}
+
+.home-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 30px;
+}
+
+@media (max-width: 800px) {
+  .home-about {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero {
+    min-height: 75svh;
+  }
+
+  .home-statement {
+    letter-spacing: -.045em;
+  }
+
+  .home-note-list a {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .home-note-list small {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-creativity {
+    background-size: 100% 100%;
+  }
+
+  .home-portfolio-word {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html[data-motion="off"] .word-creativity {
+  background-size: 100% 100%;
+}
