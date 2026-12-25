@@ -7,7 +7,7 @@ import {
   Welcome,
   KeyboardName,
   IdentityPortrait,
-  CameraPortrait
+  CameraPortrait,
 } from '@/components/Identity';
 
 export default function Home() {
@@ -15,118 +15,105 @@ export default function Home() {
     <>
       <Welcome />
 
-      {/* 01 — INTRODUCTION */}
-
-      <section
-        id="home"
-        className="hero-v2"
-        aria-label="Introduction"
-      >
-        <div className="hero-top">
+      <section id="home" className="home-hero portfolio-container">
+        <div className="home-hero-top">
           <span>Creative Cybersecurity Tech</span>
-          <span>New York: Ongoing Collection</span>
+          <span>New York · 2026</span>
         </div>
 
-        <div className="hero-identity">
+        <div className="home-keyboard">
           <KeyboardName />
         </div>
 
-        <p className="editorial-head">
+        <div className="home-portfolio-word">
+          PORTFOLIO
+        </div>
+
+        <h1 className="home-statement">
           An evolving archive of{' '}
-          <em>curiosity, creativity,</em> and purpose.
-        </p>
+          <span className="word-curiosity">curiosity,</span>{' '}
+          <span className="word-creativity">creativity,</span>{' '}
+          and <span className="word-purpose">purpose.</span>
+        </h1>
+
+        <div className="home-availability">
+          <span className="availability-dot" />
+          Cybersecurity student · Graduating May 2027
+        </div>
       </section>
 
-      {/* 02 — SELECTED WORK */}
-
-      <div id="work">
+      <section id="work" className="home-work">
         <ArchiveV2 featured />
-      </div>
-
-      {/* 03 — ABOUT */}
+      </section>
 
       <section
         id="about"
-        className="archive-section intro-spread"
+        className="portfolio-container portfolio-section home-about"
       >
-        <div>
-          <p className="kicker">Behind the screen</p>
-
-          <h2>Human, in a digital world.</h2>
-
+        <div className="home-portrait">
           <IdentityPortrait />
         </div>
 
-        <div>
-          <p>
-            I&apos;m Uravi, a cybersecurity student
-            who enjoys investigating, creating and
-            figuring things out.
+        <div className="home-about-copy">
+          <h2 className="portfolio-heading">
+            Human, in a digital world.
+          </h2>
+
+          <h3>Hi, I&apos;m Uravi.</h3>
+
+          <p className="portfolio-copy">
+            I study cybersecurity, but my curiosity
+            rarely stays within one subject.
           </p>
 
-          <p>
-            I&apos;ve always been curious about what
-            happens behind the things we interact
-            with every day. Sometimes that means
-            investigating digital evidence.
-            Sometimes it means building something
-            that makes someone&apos;s life a little
-            easier.
+          <p className="portfolio-copy">
+            I like figuring out how things work,
+            why they don&apos;t, and what I could
+            do differently.
           </p>
 
-          <p>
-            And sometimes, it means picking up
-            a camera or creating something that
-            doesn&apos;t quite fit into a category.
+          <p className="portfolio-copy">
+            Sometimes that leads me to a terminal.
+            Sometimes to a camera.
           </p>
 
-          <Link
-            className="editorial-link"
-            href="/about"
-          >
-            Get to know me
+          <Link href="/about" className="portfolio-link">
+            A little more about me
           </Link>
         </div>
       </section>
-
-      {/* 04 — FIELD NOTES */}
 
       <section
         id="notes"
-        className="archive-section intro-spread"
+        className="portfolio-container portfolio-section home-notes"
       >
-        <div>
-          <p className="kicker">Field Notes</p>
+        <h2 className="portfolio-heading">
+          From my <span className="portfolio-highlight">notebook.</span>
+        </h2>
 
-          <h2>Things I&apos;m figuring out.</h2>
-        </div>
+        <div className="home-note-list">
+          <Link href="/notes">
+            <span>What does a file leave behind?</span>
+            <small>Digital forensics</small>
+          </Link>
 
-        <div>
-          <p>
-            Not everything I learn becomes a project.
-            Some things begin with a question, an
-            unexpected discovery or something I
-            couldn&apos;t stop thinking about.
-          </p>
+          <Link href="/notes">
+            <span>Can a system define who you are?</span>
+            <small>Creative technology</small>
+          </Link>
 
-          <p>
-            This is where I document those things,
-            make sense of them and occasionally
-            revisit what I thought I already knew.
-          </p>
-
-          <Link
-            className="editorial-link"
-            href="/notes"
-          >
-            Explore my notebook
+          <Link href="/notes">
+            <span>Building for people, not features.</span>
+            <small>Something I learned</small>
           </Link>
         </div>
+
+        <Link href="/notes" className="portfolio-link">
+          More from my notebook
+        </Link>
       </section>
 
       <Connections />
-
-      {/* 05 — PHOTOGRAPHY */}
 
       <section
         id="photography"
@@ -138,54 +125,51 @@ export default function Home() {
 
         <CameraPortrait />
 
-        <p>
-          Beyond the screen, I find myself drawn
-          to people, moments and the little details
-          that often go unnoticed.
-        </p>
-
-        <p>
-          HUEMAN is a space for capturing those
-          stories through photography.
-        </p>
-
         <Link
-          className="editorial-link"
           href="https://hueman-gallery.vercel.app/"
           target="_blank"
           rel="noopener noreferrer"
+          className="portfolio-link"
         >
-          Explore HUEMAN ↗
+          Explore HUEMAN
         </Link>
       </section>
 
-      {/* 06 — CONTACT */}
-
       <section
         id="contact"
-        className="archive-section intro-spread"
+        className="portfolio-container portfolio-section home-contact"
       >
-        <div>
-          <p className="kicker">Open to conversations</p>
+        <h2 className="portfolio-heading">
+          Let&apos;s talk.
+        </h2>
 
-          <h2>Let&apos;s talk.</h2>
-        </div>
+        <p className="portfolio-copy">
+          Have something interesting in mind?
+          I&apos;d love to hear about it.
+        </p>
 
-        <div>
-          <p>
-            Whether it&apos;s an opportunity, a
-            collaboration, something interesting
-            you&apos;ve been working on, or simply
-            a conversation, I&apos;d love to hear
-            from you.
-          </p>
-
-          <Link
-            className="editorial-link"
-            href="/contact"
-          >
+        <div className="home-contact-links">
+          <Link href="/contact" className="portfolio-link">
             Write to me
           </Link>
+
+          <a
+            href="https://github.com/uravi528"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="portfolio-link"
+          >
+            GitHub
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/uravi-patel-6b5b74246"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="portfolio-link"
+          >
+            LinkedIn
+          </a>
         </div>
       </section>
     </>
