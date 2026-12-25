@@ -14,62 +14,51 @@ type PageProps = {
 
 type Story = {
   intro: string;
-  question: string;
-  context: string;
-  demoTitle: string;
-  demoCaption: string;
+  purpose: string;
+  caption: string;
   highlights: {
     value: string;
     label: string;
   }[];
-  steps: string[];
   takeaway: string;
+  limitation: string;
 };
 
 const stories: Record<string, Story> = {
   'community-portal': {
     intro:
-      'My first bot started with a spreadsheet and a question I kept hearing.',
-    question:
-      'Why was finding information so difficult?',
-    context:
-      'Our team already had the information people needed. But finding it meant opening spreadsheets, searching through records or messaging someone from the team. I wanted to make that easier.',
-    demoTitle: 'What if they could just ask?',
-    demoCaption:
-      'Try the bot using fictional community records.',
+      'From searching spreadsheets to simply asking a bot.',
+    purpose:
+      'I built a Telegram bot that connects existing community records to a personalized conversation. Members could check attendance, set goals and receive reminders without repeatedly asking the team.',
+    caption:
+      'Interactive demonstration using fictional records.',
     highlights: [
       {
-        value: 'One chat',
-        label: 'Instead of searching through spreadsheets'
+        value: 'Self-service',
+        label: 'Personal attendance and progress'
+      },
+      {
+        value: 'Automation',
+        label: 'Scheduled reminders and reports'
       },
       {
         value: 'Existing data',
-        label: 'No additional database needed'
-      },
-      {
-        value: 'Self-service',
-        label: 'Information available without asking the team'
+        label: 'Integrated directly with Google Sheets'
       }
     ],
-    steps: [
-      'Telegram',
-      'Apps Script',
-      'Google Sheets'
-    ],
     takeaway:
-      'I knew the system. They didn’t.'
+      'Building more features does not necessarily make something more useful.',
+    limitation:
+      'Adoption was not formally measured. Identity verification, session enforcement and credential management need strengthening.'
   },
 
   'undefined-thread': {
     intro:
-      'A story about connection, uncertainty and the strange feeling of being understood by something that doesn’t know you.',
-    question:
-      'What happens when the interface becomes part of the story?',
-    context:
-      'I wanted the reader to experience uncertainty rather than simply read about it. Choices disappear, endings change, and the story begins to question the person interacting with it.',
-    demoTitle: 'Follow the thread.',
-    demoCaption:
-      'An interactive narrative built with Twine.',
+      'A story that questions the person reading it.',
+    purpose:
+      'I created an interactive narrative where choices disappear, endings change and the interface becomes part of the story. A recurring red thread connects the experience through uncertainty, identity and graduation.',
+    caption:
+      'An interactive narrative created with Twine.',
     highlights: [
       {
         value: 'You',
@@ -77,70 +66,53 @@ const stories: Record<string, Story> = {
       },
       {
         value: 'Choices',
-        label: 'Not every decision leads where you expect'
+        label: 'An unpredictable narrative'
       },
       {
         value: 'Beyond',
-        label: 'The story continues past its apparent ending'
+        label: 'A story beyond its apparent ending'
       }
     ],
-    steps: [
-      'February',
-      'March',
-      'April',
-      'May',
-      'Graduation',
-      'Beyond'
-    ],
     takeaway:
-      'An interface can tell a story without saying a word.'
+      'An interface can tell a story without saying a word.',
+    limitation:
+      'The experimental interactions need broader accessibility and usability testing.'
   },
 
   'digital-investigations': {
     intro:
-      'Exploring the evidence left behind by ordinary digital activity.',
-    question:
-      'What does a file leave behind?',
-    context:
-      'I simulated a local file transfer and examined the traces it created. Instead of relying on a single artifact, I compared command histories, file metadata, network connections and hashes.',
-    demoTitle: 'Follow the evidence.',
-    demoCaption:
-      'A controlled investigation demonstration, not a real-world compromise.',
+      'What can a single file tell us?',
+    purpose:
+      'I simulated a local file transfer and examined its digital traces using PowerShell. Comparing hashes, timestamps, command history and network connections helped me understand how individual artifacts contribute to an investigation.',
+    caption:
+      'A controlled forensic exercise, not a real compromise.',
     highlights: [
       {
         value: 'SHA-256',
-        label: 'Comparing file contents'
+        label: 'File integrity'
       },
       {
         value: 'Metadata',
-        label: 'Understanding file activity'
+        label: 'File activity and timestamps'
       },
       {
         value: 'History',
-        label: 'Reconstructing observed actions'
+        label: 'Observed system actions'
       }
     ],
-    steps: [
-      'Activity',
-      'Collect',
-      'Verify',
-      'Compare',
-      'Report'
-    ],
     takeaway:
-      'Evidence tells us something. Not everything.'
+      'Evidence tells us something. Not everything.',
+    limitation:
+      'A matching hash does not establish intent or identity. The exercise used a controlled local environment.'
   },
 
   'windows-pki': {
     intro:
-      'Learning what happens behind the little lock in a browser.',
-    question:
-      'Encryption is one thing. But who are we trusting?',
-    context:
-      'Through certificate and HTTPS configuration exercises, I explored how a browser establishes trust in a server and why an encrypted connection alone does not establish identity.',
-    demoTitle: 'Would you trust this certificate?',
-    demoCaption:
-      'An educational certificate inspection exercise.',
+      'Understanding the trust behind a browser padlock.',
+    purpose:
+      'Through certificate configuration and HTTPS binding exercises, I explored how web servers present their identities and how browsers determine whether those identities should be trusted.',
+    caption:
+      'Educational certificate inspection simulation.',
     highlights: [
       {
         value: '443',
@@ -151,30 +123,23 @@ const stories: Record<string, Story> = {
         label: 'Protected communication'
       },
       {
-        value: 'Trust',
-        label: 'Validating the server identity'
+        value: 'PKI',
+        label: 'Certificates and digital trust'
       }
     ],
-    steps: [
-      'Certificate',
-      'Web server',
-      'Browser validation',
-      'Connection'
-    ],
     takeaway:
-      'A secure connection still needs a trusted identity.'
+      'Encryption and trust are not the same thing.',
+    limitation:
+      'This was a controlled configuration exercise, not a production PKI deployment.'
   },
 
   'network-analysis': {
     intro:
-      'Understanding network behavior through observations, numbers and a little skepticism.',
-    question:
-      'How much can we learn without capturing packets?',
-    context:
-      'I used basic network diagnostics and a separate supplied traffic dataset to examine connectivity, protocol distribution and traffic volume. The challenge was understanding what those observations could actually support.',
-    demoTitle: 'Look closer at the traffic.',
-    demoCaption:
-      'Explore findings from the supplied dataset.',
+      'Understanding network behavior without packet capture.',
+    purpose:
+      'I combined basic network diagnostics with a separate supplied traffic dataset to study connectivity, protocol distribution and traffic volume. The challenge was interpreting patterns without making unsupported assumptions.',
+    caption:
+      'Interactive exploration of the supplied dataset.',
     highlights: [
       {
         value: '300',
@@ -182,33 +147,26 @@ const stories: Record<string, Story> = {
       },
       {
         value: '70.33%',
-        label: 'Records using TCP'
+        label: 'TCP records'
       },
       {
         value: '23.67%',
-        label: 'Records using UDP'
+        label: 'UDP records'
       }
     ],
-    steps: [
-      'Observe',
-      'Organize',
-      'Visualize',
-      'Interpret'
-    ],
     takeaway:
-      'Finding a pattern is not the same as finding its cause.'
+      'Finding a pattern is not the same as finding its cause.',
+    limitation:
+      'The dataset does not establish application behavior, congestion, packet contents or malicious activity.'
   },
 
   'ai-model-evaluation': {
     intro:
-      'My first professional experience with AI taught me to question its answers.',
-    question:
-      'What makes an AI response good?',
-    context:
-      'During my time working in AI model testing, I learned to examine responses against specific requirements instead of judging them by how confident or polished they sounded.',
-    demoTitle: 'You be the evaluator.',
-    demoCaption:
-      'An independently created example using fictional evaluation material.',
+      'Learning to question the intelligence.',
+    purpose:
+      'My professional experience in AI model testing taught me to evaluate responses against specific requirements, examining accuracy, instruction adherence and clarity rather than trusting confident language.',
+    caption:
+      'An independently created fictional evaluation example.',
     highlights: [
       {
         value: 'Accuracy',
@@ -216,54 +174,44 @@ const stories: Record<string, Story> = {
       },
       {
         value: 'Instructions',
-        label: 'Did it actually follow the request?'
+        label: 'Was the request followed?'
       },
       {
         value: 'Clarity',
-        label: 'Can someone understand the answer?'
+        label: 'Is the answer understandable?'
       }
     ],
-    steps: [
-      'Prompt',
-      'Response',
-      'Evaluate',
-      'Explain'
-    ],
     takeaway:
-      'A convincing answer is not necessarily a correct one.'
+      'A convincing answer is not necessarily a correct one.',
+    limitation:
+      'The public demonstration is original and does not reproduce confidential employer materials.'
   },
 
   'hueman-gallery': {
     intro:
-      'A place where my interest in technology meets my love for photography.',
-    question:
-      'How do we preserve the human behind a photograph?',
-    context:
-      'HUEMAN began as a photography project. Building its digital experience gave me another way to think about storytelling, presentation and how people connect with their own memories.',
-    demoTitle: 'The human experience.',
-    demoCaption:
-      'Photography, storytelling and an evolving digital platform.',
+      'Where photography meets technology.',
+    purpose:
+      'Alongside our photography work, I developed a dedicated digital platform for HUEMAN. It brings our visual stories together in a space we can shape ourselves using React, TypeScript, Supabase and Vercel.',
+    caption:
+      'An independent photography and digital platform.',
     highlights: [
       {
-        value: 'People',
-        label: 'At the center of every story'
-      },
-      {
         value: 'Photography',
-        label: 'Preserving moments'
+        label: 'People and their stories'
       },
       {
-        value: 'Technology',
-        label: 'Supporting the creative process'
+        value: 'Development',
+        label: 'Our own website'
+      },
+      {
+        value: 'Experience',
+        label: 'A more personal digital space'
       }
     ],
-    steps: [
-      'Capture',
-      'Curate',
-      'Share'
-    ],
     takeaway:
-      'The technology should never overshadow the person.'
+      'Technology should never overshadow the person.',
+    limitation:
+      'The platform is evolving. Planned client and security features are not presented as completed work.'
   }
 };
 
@@ -289,30 +237,6 @@ export async function generateMetadata({
   };
 }
 
-function Expandable({
-  title,
-  children
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <details className={styles.expandable}>
-      <summary>
-        <span>{title}</span>
-        <span
-          className={styles.expandIcon}
-          aria-hidden="true"
-        />
-      </summary>
-
-      <div className={styles.expandedContent}>
-        {children}
-      </div>
-    </details>
-  );
-}
-
 export default async function ProjectPage({
   params
 }: PageProps) {
@@ -323,15 +247,13 @@ export default async function ProjectPage({
     notFound();
   }
 
-  const story: Story = stories[id] ?? {
+  const story = stories[id] ?? {
     intro: project.subtitle,
-    question: 'About this project',
-    context: project.summary,
-    demoTitle: 'Explore the project',
-    demoCaption: '',
+    purpose: project.summary,
+    caption: '',
     highlights: [],
-    steps: [],
-    takeaway: project.lessons[0] ?? ''
+    takeaway: project.lessons[0] ?? '',
+    limitation: ''
   };
 
   const index = archive.findIndex(
@@ -347,22 +269,12 @@ export default async function ProjectPage({
     .filter(Boolean);
 
   return (
-    <main
+    <div
       className={styles.projectPage}
       data-project={id}
     >
-      <a
-        href="#case-study-content"
-        className={styles.skipLink}
-      >
-        Skip to project
-      </a>
-
       <div className={styles.topBar}>
-        <Link href="/work">
-          All work
-        </Link>
-
+        <Link href="/work">All work</Link>
         <span>{project.date}</span>
       </div>
 
@@ -398,11 +310,7 @@ export default async function ProjectPage({
 
           <div>
             <dt>Tools</dt>
-            <dd>
-              {tools.map(tool => (
-                <span key={tool}>{tool}</span>
-              ))}
-            </dd>
+            <dd>{tools.join(' · ')}</dd>
           </div>
 
           <div>
@@ -412,33 +320,28 @@ export default async function ProjectPage({
         </dl>
       </header>
 
-      <article
-        id="case-study-content"
-        tabIndex={-1}
-        className={styles.content}
-      >
+      <article className={styles.content}>
         <section className={styles.showcase}>
           <div className={styles.preview}>
             <ProjectPreview id={id} />
           </div>
 
-          <p className={styles.caption}>
-            {story.demoCaption}
-          </p>
+          {story.caption && (
+            <p className={styles.caption}>
+              {story.caption}
+            </p>
+          )}
         </section>
 
-        <section
-          className={`${styles.context} ${styles.reveal}`}
-        >
-          <h2>{story.question}</h2>
-
-          <p>{story.context}</p>
+        <section className={styles.context}>
+          <h2>What I did.</h2>
+          <p>{story.purpose}</p>
         </section>
 
         {story.highlights.length > 0 && (
           <section
+            className={styles.highlights}
             aria-label="Project highlights"
-            className={`${styles.highlights} ${styles.reveal}`}
           >
             {story.highlights.map(item => (
               <div
@@ -452,143 +355,66 @@ export default async function ProjectPage({
           </section>
         )}
 
-        {story.steps.length > 0 && (
-          <section
-            className={`${styles.workflow} ${styles.reveal}`}
-          >
-            <h2>
-              {id === 'undefined-thread'
-                ? 'Through the months'
-                : 'A closer look'}
-            </h2>
-
-            <ol className={styles.steps}>
-              {story.steps.map(step => (
-                <li key={step}>
-                  <span className={styles.stepDot} />
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-
-            <p className={styles.caption}>
-              Simplified conceptual overview
-            </p>
-          </section>
-        )}
-
-        <section
-          className={`${styles.evidence} ${styles.reveal}`}
-        >
-          <h2>Behind the scenes</h2>
-
+        <section className={styles.evidence}>
+          <h2>Behind the scenes.</h2>
           <ProjectEvidence id={id} />
         </section>
 
-        <section
-          className={`${styles.takeaway} ${styles.reveal}`}
-        >
-          <p>Something that stayed with me</p>
-
+        <section className={styles.takeaway}>
+          <p>What stayed with me</p>
           <h2>{story.takeaway}</h2>
         </section>
 
-        <section
-          className={`${styles.reflection} ${styles.reveal}`}
-        >
-          <h2>A personal note.</h2>
-
-          {project.reflection
-            .slice(0, 1)
-            .map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
-
-          {project.reflection.length > 1 && (
-            <Expandable title="More thoughts">
-              {project.reflection
-                .slice(1)
-                .map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-            </Expandable>
-          )}
-
-          <span className={styles.signature}>
-            Uravi
-          </span>
-        </section>
-
         <section className={styles.documentation}>
-          <h2>For the curious.</h2>
+          <details className={styles.expandable}>
+            <summary>
+              <span>Technical notes</span>
 
-          <Expandable title="The development process">
-            <p>{project.detail}</p>
+              <span
+                className={styles.expandIcon}
+                aria-hidden="true"
+              />
+            </summary>
 
-            {project.sections.map(section => (
-              <div key={section.title}>
-                <h3>{section.title}</h3>
+            <div className={styles.expandedContent}>
+              <p>{project.environment}</p>
 
-                <p>{section.text}</p>
+              {project.technical
+                .filter(item =>
+                  item.name?.trim() &&
+                  item.description?.trim()
+                )
+                .map((item, index) => (
+                  <div key={index}>
+                    <h3>{item.name}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                ))}
+            </div>
+          </details>
 
-                {section.points && (
-                  <ul>
-                    {section.points.map(point => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
-          </Expandable>
+          <details className={styles.expandable}>
+            <summary>
+              <span>Limitations and privacy</span>
 
-          <Expandable title="Technical details">
-            <p>{project.environment}</p>
+              <span
+                className={styles.expandIcon}
+                aria-hidden="true"
+              />
+            </summary>
 
-            {project.technical.map(item => (
-              <div key={item.name}>
-                <h3>{item.name}</h3>
-                <p>{item.description}</p>
-              </div>
-            ))}
-          </Expandable>
+            <div className={styles.expandedContent}>
+              <p>{story.limitation}</p>
 
-          <Expandable title="Accessibility and privacy">
-            <h3>Accessibility</h3>
-            <p>{project.accessibility}</p>
+              {project.confidentiality && (
+                <p>{project.confidentiality}</p>
+              )}
 
-            <h3>Confidentiality</h3>
-            <p>{project.confidentiality}</p>
-          </Expandable>
-
-          <Expandable title="What I learned">
-            <ul>
-              {project.lessons.map(lesson => (
-                <li key={lesson}>{lesson}</li>
-              ))}
-            </ul>
-          </Expandable>
-
-          <Expandable title="Limitations">
-            <ul>
-              {project.limitations.map(item => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Expandable>
-
-          <Expandable title="Ideas for the future">
-            <ul>
-              {project.next.map(item => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-
-            <p>
-              These are proposed improvements,
-              not completed features.
-            </p>
-          </Expandable>
+              {project.accessibility && (
+                <p>{project.accessibility}</p>
+              )}
+            </div>
+          </details>
         </section>
       </article>
 
@@ -603,10 +429,8 @@ export default async function ProjectPage({
           </Link>
         )}
 
-        <Link href="/work">
-          Browse all work
-        </Link>
+        <Link href="/work">Browse all work</Link>
       </footer>
-    </main>
+    </div>
   );
 }
