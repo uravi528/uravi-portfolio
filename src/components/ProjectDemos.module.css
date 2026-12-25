@@ -1483,3 +1483,101 @@
     transform: none;
   }
 }
+
+
+/* FINAL DEMONSTRATION REFINEMENTS */
+
+.demoHeader {
+  margin-bottom: 22px;
+}
+
+.demoHeader > .eyebrow {
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: var(--portfolio-muted);
+}
+
+.demoHeader h3 {
+  font-size: clamp(28px, 3.5vw, 42px);
+  color: var(--portfolio-text);
+  margin: 10px 0;
+  background: transparent;
+}
+
+.demoHeader p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--portfolio-muted);
+  max-width: 65ch;
+}
+
+:global(html[data-theme="dark"]) .demo {
+  --demo-bg: #222523;
+  --demo-surface: #2c302d;
+  --demo-text: #f1eee8;
+  --demo-muted: #c1c7c0;
+  --demo-line: #4b544e;
+  --demo-accent: #a9c9b0;
+}
+
+.demo .notice {
+  padding: 12px 16px;
+  margin-top: 18px;
+}
+
+.demo .notice p {
+  font-size: 12px;
+}
+
+.backend {
+  padding: 20px;
+}
+
+.backend h4 {
+  font-size: 26px;
+}
+
+.demo .backend > p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.stateList dt {
+  font-size: 12px;
+}
+
+.stateList dd {
+  font-size: 12px;
+}
+
+.botMessage,
+.userMessage {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.phoneControls button {
+  font-size: 12px;
+}
+
+.demo button:focus-visible,
+.demo a:focus-visible,
+.demo input:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .demoHeader h3 {
+    font-size: 30px;
+  }
+
+  .demoHeader p {
+    font-size: 13px;
+  }
+
+  .backend {
+    padding: 16px;
+  }
+}
+
