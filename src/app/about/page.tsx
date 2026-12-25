@@ -1,130 +1,145 @@
 
 import Link from 'next/link';
+
+import {
+  IdentityPortrait,
+  CameraPortrait,
+} from '@/components/Identity';
+
 import styles from './about.module.css';
+
+const interests = [
+  {
+    title: 'Cybersecurity',
+    question: 'What happens when we stop trusting by default?',
+    description:
+      'Exploring how systems work, where they become vulnerable, and how we can defend them.',
+    href: '/projects/windows-pki',
+    symbol: '01',
+  },
+  {
+    title: 'Digital investigations',
+    question: 'What traces do we leave behind?',
+    description:
+      'Understanding digital evidence, reconstructing activity and learning when not to draw a conclusion.',
+    href: '/projects/digital-investigations',
+    symbol: '02',
+  },
+  {
+    title: 'Artificial intelligence',
+    question: 'Can intelligence be manipulated?',
+    description:
+      'Exploring model behavior, evaluation, adversarial inputs and the security implications of AI.',
+    href: '/projects/ai-model-evaluation',
+    symbol: '03',
+  },
+  {
+    title: 'Creative technology',
+    question: 'Can an interface make you feel something?',
+    description:
+      'Experimenting with storytelling, interactive experiences and technology beyond its conventional uses.',
+    href: '/projects/undefined-thread',
+    symbol: '04',
+  },
+  {
+    title: 'Photography',
+    question: 'What do we overlook when we stop looking?',
+    description:
+      'Documenting people, perspectives and moments through HUEMAN.',
+    href: '/projects/hueman-gallery',
+    symbol: '05',
+  },
+  {
+    title: 'Community',
+    question: 'Who are we actually building for?',
+    description:
+      'Creating meaningful experiences and practical tools that make everyday responsibilities easier.',
+    href: '/projects/community-portal',
+    symbol: '06',
+  },
+];
 
 const experiences = [
   {
-    number: '01',
-    period: 'May 2023 - August 2023',
-    organization: 'Serenemind',
-    role: 'Instructor',
-    category: 'Education / Communication',
-    description:
-      'Teaching programming was one of my earliest experiences of making technology accessible to someone else. I conducted over 20 individual code reviews and helped students understand concepts that initially felt intimidating. For them to be creating their own web design in their own way, expanded my own overview upon explaining technical things.',
-    learning:
-      'I learned that understanding something and being able to explain it are two entirely different skills. Sometimes the best explanation has very little technical terminology.',
-    skills: [
-      'Technical communication',
-      'Code review',
-      'Problem solving',
-      'Teaching'
-    ]
-  },
-  {
-    number: '02',
-    period: 'March 2023 - February 2024',
-    organization: 'AigoLearning',
-    role: 'Assistant Instructor',
-    category: 'Education / Programming',
-    description:
-      'I introduced younger learners to computational thinking through Scratch, helping them understand algorithms, logic and the process of turning an idea into something interactive within Scratch.',
-    learning:
-      'Watching students experiment reminded me that curiosity is often more valuable than knowing the correct answer immediately.',
-    skills: [
-      'Algorithms',
-      'Scratch',
-      'Mentorship',
-      'Computational thinking'
-    ]
-  },
-  {
-    number: '03',
-    period: 'Undergraduate: May 2027 expected',
-    organization: 'SUNY Canton',
-    role: 'B.S. Cybersecurity',
-    category: 'Education / Investigation',
-    description:
-      'Studying cybersecurity remotely gave me the independence to explore technology beyond my coursework. My studies introduced me to network fundamentals, cryptology, ethical hacking, digital forensics and web administration.',
-    learning:
-      'Digital forensics especially changed how I approach technical problems. Evidence is not enough on its own. Understanding its context, preserving its integrity and communicating what it means are equally important.',
-    skills: [
-      'Digital forensics',
-      'Network analysis',
-      'Cryptology',
-      'Ethical hacking',
-      'GPA: 3.88',
-      'President’s Honor List'
-    ]
-  },
-  {
-    number: '04',
-    period: 'February 2026 - October 2026',
+    period: 'February – October 2026',
     organization: 'Handshake AI',
     role: 'AI Model Testing Intern',
-    category: 'Artificial Intelligence / Evaluation',
     description:
-      'My first professional experience in AI introduced me to model evaluation, multimodal testing and structured assessment. I explored how models respond to different inputs and how evaluation frameworks help identify weaknesses and inconsistencies.',
-    learning:
-      'This experience made me increasingly interested in the security implications of artificial intelligence, particularly adversarial inputs, model behavior and the relationship between human judgment and automated systems.',
+      'My first professional experience in AI introduced me to multimodal testing, model evaluation and structured assessment.',
+    reflection:
+      'I became interested in the difference between an answer that sounds correct and one that actually is. It opened another direction for me within cybersecurity: understanding how AI systems can fail, be manipulated and evaluated.',
     skills: [
       'AI evaluation',
       'Multimodal testing',
-      'Red teaming',
-      'Rubric-based assessment'
-    ]
+      'Rubric-based assessment',
+    ],
   },
   {
-    number: '05',
-    period: 'Ongoing',
-    organization: 'Independent Projects',
-    role: 'Builder & Researcher',
-    category: 'Cybersecurity / Creative Technology',
+    period: 'Expected graduation · May 2027',
+    organization: 'SUNY Canton',
+    role: 'B.S. Cybersecurity',
     description:
-      'My independent work allows me to connect ideas that do not always fit within a traditional classroom. From building a Telegram automation bot to experimenting with digital investigations and interactive storytelling, each project begins with a question.',
-    learning:
-      'I have become more comfortable with not knowing everything before starting. Building, breaking, researching and documenting are all part of how I learn.',
+      'Studying cybersecurity remotely has given me the independence to explore technology beyond my coursework.',
+    reflection:
+      'Digital forensics especially changed how I approach technical problems. Understanding evidence, preserving its integrity and explaining it to someone without a technical background are equally important.',
     skills: [
-      'Python',
-      'Automation',
-      'APIs',
-      'Digital investigations',
-      'Interactive storytelling'
-    ]
+      'GPA 3.88',
+      'President’s Honor List',
+      'Digital forensics',
+      'Networking',
+      'Cryptology',
+      'Ethical hacking',
+    ],
   },
   {
-    number: '06',
-    period: 'Ongoing',
-    organization: 'Community Leadership',
-    role: 'Volunteer & Coordinator',
-    category: 'Leadership / Community',
+    period: 'March 2023 – February 2024',
+    organization: 'AigoLearning',
+    role: 'Assistant Instructor',
     description:
-      'My community involvement has given me opportunities to coordinate teams, organize programs, develop creative initiatives and build tools that make everyday responsibilities easier.',
-    learning:
-      'Leadership is not simply about managing tasks. It is about understanding people, creating an environment where others can grow, and recognizing the purpose behind the work.',
+      'Introduced younger learners to algorithms, logic and computational thinking through Scratch.',
+    reflection:
+      'Watching students turn their own ideas into interactive projects reminded me that curiosity can be more valuable than immediately knowing the correct answer.',
     skills: [
-      'Team coordination',
-      'Event planning',
-      'Creative direction',
-      'Communication'
-    ]
+      'Scratch',
+      'Algorithms',
+      'Mentorship',
+    ],
   },
   {
-    number: '07',
-    period: 'Ongoing',
-    organization: 'HUEMAN / MIXOFUS',
-    role: 'Photographer & Creator',
-    category: 'Photography / Storytelling',
+    period: 'May – August 2023',
+    organization: 'Serenemind',
+    role: 'Instructor',
     description:
-      'Photography is another way I explore the human experience. HUEMAN is a creative space for documenting people, their stories and the moments that might otherwise go unnoticed.',
-    learning:
-      'Photography has taught me to pay attention to details, perspectives and the stories that exist beyond what is immediately visible.',
+      'Conducted over 20 individual code reviews and helped beginner students understand programming and web development.',
+    reflection:
+      'Understanding something and explaining it are two different skills. Teaching helped me recognize that the best explanation sometimes has very little technical terminology.',
     skills: [
-      'Photography',
-      'Visual storytelling',
-      'Editing',
-      'Creative direction'
-    ]
-  }
+      'Code review',
+      'Teaching',
+      'Technical communication',
+    ],
+  },
+];
+
+const ongoing = [
+  {
+    title: 'Independent projects',
+    description:
+      'Building, breaking, researching and documenting. Usually starting with a question I cannot stop thinking about.',
+    href: '/work',
+  },
+  {
+    title: 'Community leadership',
+    description:
+      'Coordinating teams, organizing programs and creating tools that serve a purpose.',
+    href: '/projects/community-portal',
+  },
+  {
+    title: 'HUEMAN / MIXOFUS',
+    description:
+      'Exploring the human experience through photography, storytelling and technology.',
+    href: '/projects/hueman-gallery',
+  },
 ];
 
 export default function AboutPage() {
@@ -132,178 +147,208 @@ export default function AboutPage() {
     <main className={styles.about}>
 
       <header className={styles.header}>
-        <div className={styles.metadata}>
-          <span>UP / PERSONAL ARCHIVE</span>
-          <span>01 — ABOUT</span>
-        </div>
-
         <h1>
-          Human, in a <em>digital world.</em>
+          Human, in a
+          <em> digital world.</em>
         </h1>
-
-        <p className={styles.subtitle}>
-          A little about the person behind the projects.
-        </p>
       </header>
 
       <section className={styles.introduction}>
-        <figure className={styles.portrait}>
-          <img
-            src="/identity/portrait.webp"
-            alt="Uravi at sunrise overlooking the mountains"
-          />
-
-          <figcaption>
-            URAVI PATEL / ALWAYS IN PROGRESS
-          </figcaption>
-        </figure>
+        <div className={styles.portrait}>
+          <IdentityPortrait />
+        </div>
 
         <div className={styles.introText}>
-          <p className={styles.eyebrow}>
-            THE HUMAN BEHIND THE SCREEN
-          </p>
-
-          <h2>I'm Uravi.</h2>
+          <h2>Hi, I&apos;m Uravi.</h2>
 
           <p>
-            A cybersecurity student, a creator, and someone
-            who has never been particularly good at limiting
+            I&apos;m a cybersecurity student who has
+            never been particularly good at limiting
             her curiosity to one subject.
           </p>
 
           <p>
-            I enjoy understanding how things work, why they
-            work the way they do, and what happens when
-            we look at them from a different perspective.
-            Sometimes that means investigating a digital
-            system. Other times, it means picking up my
-            camera, building something new, or writing
-            down a question I cannot stop thinking about.
+            I like understanding how things work,
+            why they work the way they do, and
+            what happens when we look at them
+            differently.
           </p>
 
           <p>
-            My interests exist somewhere between
-            cybersecurity, creativity, investigation,
-            technology and the human experience.
+            Sometimes that means investigating
+            digital evidence. Sometimes it means
+            building something, picking up my
+            camera, or writing down a question
+            I cannot stop thinking about.
           </p>
 
           <p className={styles.personalStatement}>
-            I am still figuring out where all of these
-            interests will take me. That is part of
-            what makes the process exciting.
+            I want to create work that has
+            its purpose.
           </p>
+
+          <div className={styles.quickFacts}>
+            <div>
+              <small>Currently</small>
+              <strong>Cybersecurity senior</strong>
+            </div>
+
+            <div>
+              <small>Graduating</small>
+              <strong>May 2027</strong>
+            </div>
+
+            <div>
+              <small>Based in</small>
+              <strong>New York</strong>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className={styles.interests}>
-        <p className={styles.eyebrow}>
-          CURRENTLY EXPLORING
-        </p>
+        <h2>
+          Things I&apos;m
+          <span> curious about.</span>
+        </h2>
 
-        <div className={styles.interestGrid}>
-          {[
-            ['01', 'Cybersecurity',
-              'Understanding systems, risks and defenses.'],
-            ['02', 'Digital investigations',
-              'Following evidence and reconstructing events.'],
-            ['03', 'Artificial intelligence',
-              'Exploring model behavior, security and trust.'],
-            ['04', 'Creative technology',
-              'Making technology expressive and interactive.'],
-            ['05', 'Photography',
-              'Documenting the human experience.'],
-            ['06', 'Community',
-              'Building things that serve a purpose.']
-          ].map(([number, title, description]) => (
-            <article key={number}
-                     className={styles.interestCard}>
-              <span>{number}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
+        <div className={styles.interestList}>
+          {interests.map(interest => (
+            <details
+              className={styles.interest}
+              key={interest.title}
+            >
+              <summary>
+                <span className={styles.interestTitle}>
+                  {interest.title}
+                </span>
+
+                <span className={styles.interestQuestion}>
+                  {interest.question}
+                </span>
+
+                <span
+                  className={styles.plus}
+                  aria-hidden="true"
+                />
+              </summary>
+
+              <div className={styles.interestContent}>
+                <p>{interest.description}</p>
+
+                <Link href={interest.href}>
+                  See what I&apos;ve explored
+                </Link>
+              </div>
+            </details>
           ))}
         </div>
       </section>
 
       <section className={styles.experience}>
-        <p className={styles.eyebrow}>
-          AN EVOLVING TIMELINE
-        </p>
-
         <h2>The things that shaped me.</h2>
 
-        <p className={styles.sectionIntro}>
-          Not just positions or dates, but experiences
-          that changed the way I think, create and learn.
-        </p>
-
         <div className={styles.timeline}>
-          {experiences.map((item) => (
-            <article
-              key={item.number}
+          {experiences.map(item => (
+            <details
               className={styles.timelineItem}
+              key={item.organization}
             >
-              <div className={styles.timelineMeta}>
-                <span className={styles.number}>
-                  {item.number}
-                </span>
-                <p>{item.period}</p>
-                <span>{item.category}</span>
-              </div>
+              <summary>
+                <div className={styles.timelineDate}>
+                  {item.period}
+                </div>
+
+                <div className={styles.timelineHeading}>
+                  <h3>{item.organization}</h3>
+                  <p>{item.role}</p>
+                </div>
+
+                <span
+                  className={styles.plus}
+                  aria-hidden="true"
+                />
+              </summary>
 
               <div className={styles.timelineContent}>
-                <h3>{item.organization}</h3>
-
-                <p className={styles.role}>
-                  {item.role}
-                </p>
-
                 <p>{item.description}</p>
 
-                <details className={styles.reflection}>
-                  <summary>
-                    What this taught me
-                  </summary>
+                <h4>What stayed with me</h4>
 
-                  <p>{item.learning}</p>
-                </details>
+                <p>{item.reflection}</p>
 
-                <div className={styles.tags}>
-                  {item.skills.map((skill) => (
+                <div className={styles.skills}>
+                  {item.skills.map(skill => (
                     <span key={skill}>{skill}</span>
                   ))}
                 </div>
               </div>
-            </article>
+            </details>
+          ))}
+        </div>
+
+        <div className={styles.ongoing}>
+          <h3>Outside the formal timeline.</h3>
+
+          {ongoing.map(item => (
+            <Link
+              href={item.href}
+              key={item.title}
+              className={styles.ongoingItem}
+            >
+              <h4>{item.title}</h4>
+              <p>{item.description}</p>
+            </Link>
           ))}
         </div>
       </section>
 
-      <section className={styles.closing}>
-        <p className={styles.eyebrow}>
-          THE NEXT CHAPTER
-        </p>
+      <section className={styles.outside}>
+        <div>
+          <h2>Outside the terminal.</h2>
 
+          <p>
+            Photography has taught me to notice
+            things I might otherwise overlook.
+          </p>
+
+          <p>
+            In a way, it is not all that different
+            from cybersecurity. Both have made me
+            more curious about details, perspectives
+            and the things that are not immediately
+            visible.
+          </p>
+
+          <Link href="/projects/hueman-gallery">
+            Another way of seeing
+          </Link>
+        </div>
+
+        <CameraPortrait />
+      </section>
+
+      <section className={styles.closing}>
         <h2>Still becoming.</h2>
 
         <p>
           I want to continue exploring cybersecurity
-          through meaningful investigations, hands on
+          through meaningful investigations, hands-on
           research and projects that connect technology
-          with real human problems. In simple words, creating 
-          work that has its purpose!
+          with real human problems.
         </p>
 
         <p>
-          This archive is not a finished representation
-          of who I am. It is a record of who I am becoming as documenting 
-          is the #1 rule in our field to apply for everything.
+          This archive is a record of who I am
+          becoming. After all, documenting everything
+          is one of the first things we learn
+          in this field.
         </p>
 
         <div className={styles.links}>
-          <Link href="/#work">Explore my work ↗</Link>
-          <Link href="/notes">Read my field notes ↗</Link>
-          <Link href="/contact">Write to me ↗</Link>
+          <Link href="/work">My work</Link>
+          <Link href="/notes">My notebook</Link>
+          <Link href="/contact">Let&apos;s talk</Link>
         </div>
       </section>
 
