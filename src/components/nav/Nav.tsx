@@ -17,31 +17,20 @@ const links = [
 
 export function Nav() {
   const path = usePathname();
-
   const [dark, setDark] = useState(false);
-  const [quiet, setQuiet] = useState(false);
   const [menu, setMenu] = useState(false);
 
   useEffect(() => {
-    const theme = localStorage.getItem('theme');
-    const motion = localStorage.getItem('motion');
-
-    const isDark = theme === 'dark';
-
-    const isQuiet =
-      motion === 'off' ||
-      window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
+    const isDark =
+      localStorage.getItem('theme') === 'dark';
 
     setDark(isDark);
-    setQuiet(isQuiet);
 
     document.documentElement.dataset.theme =
       isDark ? 'dark' : 'light';
 
-    document.documentElement.dataset.motion =
-      isQuiet ? 'off' : 'on';
+    localStorage.removeItem('motion');
+    delete document.documentElement.dataset.motion;
   }, []);
 
   function toggleTheme() {
@@ -58,26 +47,9 @@ export function Nav() {
     );
   }
 
-  function toggleMotion() {
-    const next = !quiet;
-
-    setQuiet(next);
-
-    document.documentElement.dataset.motion =
-      next ? 'off' : 'on';
-
-    localStorage.setItem(
-      'motion',
-      next ? 'off' : 'on'
-    );
-  }
-
   return (
     <>
-      <a
-        className={styles.skip}
-        href="#main"
-      >
+      <a className={styles.skip} href="#main">
         Skip to content
       </a>
 
@@ -174,48 +146,17 @@ export function Nav() {
             <button
               type="button"
               className={styles.theme}
-              aria-label="Dark appearance"
-              aria-pressed={dark}
+              aria-label={
+                dark
+                  ? 'Switch to light mode'
+                  : 'Switch to dark mode'
+              }
               onClick={toggleTheme}
             >
               <span aria-hidden="true">
                 {dark ? '☀' : '☾'}
               </span>
             </button>
-
-            <details className={styles.settings}>
-              <summary aria-label="Accessibility preferences">
-                <span aria-hidden="true">⚙</span>
-              </summary>
-
-              <div className={styles.preferences}>
-                <h2>Preferences</h2>
-
-                <label>
-                  <span>Reduce motion</span>
-
-                  <input
-                    type="checkbox"
-                    checked={quiet}
-                    onChange={toggleMotion}
-                  />
-                </label>
-
-                <label>
-                  <span>Dark appearance</span>
-
-                  <input
-                    type="checkbox"
-                    checked={dark}
-                    onChange={toggleTheme}
-                  />
-                </label>
-
-                <p>
-                  Preferences are saved on this device.
-                </p>
-              </div>
-            </details>
           </div>
         </nav>
       </header>
