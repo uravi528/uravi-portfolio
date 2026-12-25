@@ -174,57 +174,68 @@
   }
 }
 
+
 /* MECHANICAL KEYBOARD IDENTITY */
+
+.keyboardComposition {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+}
 
 .keyboard {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: clamp(16px, 4vw, 55px);
+  gap: clamp(14px, 3vw, 45px);
   width: 100%;
-  margin: 30px 0 35px;
+  padding-block: 12px 18px;
   perspective: 900px;
   font-family: 'JetBrains Mono', monospace;
-  font-weight: 600;
-  line-height: 1;
+}
+
+.keyboard:focus {
+  outline: none;
 }
 
 .keyRow {
   display: flex;
-  gap: clamp(5px, 1vw, 12px);
+  gap: clamp(4px, .8vw, 12px);
+  min-width: 0;
 }
 
 .keycap {
   position: relative;
   display: block;
-  width: clamp(46px, 6.4vw, 98px);
-  height: clamp(53px, 7.5vw, 110px);
-  border-radius: 12px;
+  width: clamp(38px, 6.2vw, 96px);
+  height: clamp(48px, 7.2vw, 110px);
+  border-radius: 11px;
+
   background: linear-gradient(
     145deg,
     #c9c3b5,
     #a49e90 55%,
     #777268
   );
+
   padding: 5px 6px 12px;
+
   box-shadow:
     0 7px 0 #59554e,
     0 12px 14px #0003,
     inset 0 1px 2px #fff8;
-  transform: translateY(-25px) rotateX(15deg);
-  opacity: 0;
+
   transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease;
+    transform .18s ease,
+    box-shadow .18s ease;
+
   cursor: default;
 }
 
 .keyboardActive .keycap {
-  animation: keyDrop 0.65s
-    cubic-bezier(0.18, 0.85, 0.32, 1.15)
-    backwards;
-  opacity: 1;
-  transform: translateY(0);
+  animation: keyDrop .55s
+    cubic-bezier(.18,.85,.32,1.15)
+    var(--key-delay) backwards;
 }
 
 .keyTop {
@@ -233,150 +244,306 @@
   display: grid;
   place-items: center;
   border-radius: 7px;
+
   background: linear-gradient(
     155deg,
     #faf7ee,
     #e8e3d7
   );
+
   color: #252320;
-  font-size: clamp(29px, 4.7vw, 68px);
-  font-weight: 600;
-  text-shadow: 0 1px 0 #fff;
+
   box-shadow:
     inset 0 2px 2px #fff,
     inset 0 -2px 5px #bdb6a34d;
 }
 
+.keyLetter {
+  font-size: clamp(26px, 4.5vw, 65px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.binaryKey {
+  font-size: clamp(9px, 1.2vw, 17px);
+  line-height: 1.4;
+  color: #9c303d;
+  text-align: center;
+}
+
 .keyIndex {
   position: absolute;
   bottom: 16px;
-  right: 10px;
+  right: 0;
+  left: 0;
+  text-align: center;
   color: #888176;
-  font-size: 7px;
+  font-size: clamp(5px, .6vw, 8px);
   letter-spacing: 0;
 }
 
-.keyboardActive .keycap:hover {
-  transform: translateY(-7px) rotateX(7deg);
+.decoded .keyLetter {
+  animation: decodeLetter .3s ease both;
+}
+
+.keycap:hover {
+  transform: translateY(-5px) rotateX(6deg);
   box-shadow:
     0 10px 0 #59554e,
     0 18px 20px #0004;
-}
-
-.keyboardActive .keycap:active {
-  transform: translateY(5px);
-  box-shadow: 0 2px 0 #59554e;
 }
 
 .keycap:hover .keyTop {
   color: #982e38;
 }
 
+.keycap:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #59554e;
+}
+
 @keyframes keyDrop {
-  0% {
+  from {
     opacity: 0;
     transform:
-      translate3d(0, -65px, 80px)
-      rotateX(45deg)
-      rotateZ(-8deg);
+      translate3d(0,-45px,60px)
+      rotateX(35deg);
   }
 
-  65% {
-    opacity: 1;
-    transform: translateY(6px) rotateX(-5deg);
-  }
-
-  100% {
+  to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* FRAGMENTED HUMAN PORTRAIT */
+@keyframes decodeLetter {
+  from {
+    opacity: .3;
+    transform: scale(.85);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+/* BINARY PARTICLES */
+
+.binaryFlow {
+  position: relative;
+  width: min(85%, 760px);
+  height: 60px;
+  margin-inline: auto;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.binaryFlow span {
+  position: absolute;
+  left: var(--particle-x);
+  top: 0;
+  color: var(--portfolio-accent, #b32639);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  opacity: 0;
+}
+
+.flowActive span {
+  animation: binaryFall
+    1.4s
+    var(--particle-delay)
+    ease-in-out
+    both;
+}
+
+@keyframes binaryFall {
+  0% {
+    opacity: 0;
+    transform: translate(0, -8px);
+  }
+
+  20% {
+    opacity: .8;
+  }
+
+  70% {
+    opacity: .5;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(
+      var(--particle-drift),
+      60px
+    );
+  }
+}
+
+/* INTERACTIVE IDENTITY PORTRAIT */
 
 .portrait {
-  margin: 24px 0;
-  max-width: 380px;
+  width: 100%;
+  max-width: 530px;
+  margin: 0;
 }
 
 .portraitFrame {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  isolation: isolate;
   background: #b7b0a3;
 }
 
 .portraitImage {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 60%;
-  filter: grayscale(0.8) contrast(1.05);
-  transition: filter 0.7s ease;
+  filter: grayscale(var(--identity-gray, 1));
+  transition: filter .5s ease;
+  user-select: none;
 }
 
-.fragmentOne,
-.fragmentTwo {
+.fingerprintMask {
   position: absolute;
-  inset: 0;
-  background-image: url('/identity/portrait.webp');
-  background-size: cover;
-  background-position: center 60%;
-  pointer-events: none;
+  top: 29%;
+  left: 28%;
+  width: 40%;
+  height: 39%;
+  z-index: 2;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.fingerprint {
+  position: absolute;
+  width: 47%;
+  aspect-ratio: 64 / 76;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(var(--fingerprint-rotation));
+
+  background: #262421;
+  border-radius: 45% 48% 43% 45%;
+  padding: 8%;
+  color: #e8e3d8;
+
+  box-shadow:
+    0 0 0 1px #262421,
+    0 2px 6px #0002;
+
   transition:
-    transform 0.65s ease,
-    opacity 0.65s ease;
+    opacity .35s ease,
+    transform .45s ease,
+    filter .35s ease;
+
+  pointer-events: none;
 }
 
-.fragmentOne {
-  clip-path: polygon(
-    0 65%, 100% 65%,
-    100% 72%, 0 72%
-  );
-  transform: translateX(12px);
-  filter: grayscale(1);
+.fingerprint:nth-child(3n) {
+  color: #d88690;
+  background: #342728;
 }
 
-.fragmentTwo {
-  clip-path: polygon(
-    0 80%, 100% 80%,
-    100% 84%, 0 84%
-  );
-  transform: translateX(-16px);
-  filter: grayscale(1) contrast(1.5);
+.fingerprint:nth-child(4n) {
+  background: #45413d;
 }
 
-.portraitFrame:hover .portraitImage {
-  filter: none;
+.fingerprint svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
 }
 
-.portraitFrame:hover .fragmentOne,
-.portraitFrame:hover .fragmentTwo {
-  transform: translateX(0);
+.fingerprintErased {
   opacity: 0;
+
+  transform:
+    translate(-40%, -60%)
+    rotate(var(--fingerprint-rotation))
+    scale(.7);
+
+  filter: blur(5px);
+}
+
+.revealed .fingerprintMask {
+  pointer-events: none;
 }
 
 .portraitLabel {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
-  background: #171717;
-  color: #eee9df;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 2px;
-  padding: 8px 10px;
+  bottom: 18px;
+  left: 18px;
+  z-index: 3;
+  color: #fff;
+  background: #191919d9;
+  padding: 9px 13px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  pointer-events: none;
 }
 
-.portrait figcaption,
-.cameraPortrait figcaption {
-  margin-top: 12px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  opacity: 0.7;
+.identityControls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 16px;
 }
 
-/* PHOTOGRAPHY */
+.identityInstruction {
+  color: var(--portfolio-muted, #777);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.revealButton {
+  flex-shrink: 0;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 4px 0;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.revealButton:hover {
+  color: var(--portfolio-accent, #b32639);
+}
+
+.revealButton:focus-visible {
+  outline: 2px solid #b32639;
+  outline-offset: 5px;
+}
+
+.identityProgress {
+  width: 100%;
+  height: 2px;
+  background: var(--portfolio-line, #ddd);
+  overflow: hidden;
+}
+
+.identityProgress span {
+  display: block;
+  height: 100%;
+  background: var(--portfolio-accent, #b32639);
+  transition: width .3s ease;
+}
+
+/* PHOTOGRAPHY — PRESERVED */
 
 .cameraPortrait {
   width: 100%;
@@ -388,30 +555,54 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: saturate(0.65);
-  transition: filter 0.6s ease;
+  filter: saturate(.65);
+  transition: filter .6s ease;
 }
 
 .cameraPortrait:hover img {
   filter: saturate(1);
 }
 
+.cameraPortrait figcaption {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  opacity: .7;
+}
+
 /* RESPONSIVE */
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .keyboard {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 20px;
   }
 
   .keycap {
-    width: clamp(42px, 13vw, 68px);
-    height: clamp(52px, 15vw, 80px);
+    width: clamp(38px, 12vw, 68px);
+    height: clamp(50px, 15vw, 82px);
   }
 
-  .keyTop {
-    font-size: clamp(28px, 9vw, 46px);
+  .keyLetter {
+    font-size: clamp(26px, 8vw, 46px);
+  }
+
+  .keyIndex {
+    font-size: 6px;
+  }
+
+  .binaryKey {
+    font-size: 11px;
+  }
+
+  .binaryFlow {
+    height: 40px;
+  }
+
+  .portrait {
+    max-width: 440px;
+    margin-inline: auto;
   }
 
   .warningContent {
@@ -436,146 +627,23 @@
   .bootScreen *,
   .keyboard *,
   .portrait *,
-  .cameraPortrait * {
+  .cameraPortrait *,
+  .binaryFlow * {
     animation: none !important;
     transition: none !important;
   }
 
-  .keyboardActive .keycap {
-    opacity: 1;
-    transform: none;
+  .binaryFlow {
+    display: none;
   }
 }
 
-/* INTERACTIVE FACE FRAGMENTATION */
-
-.portraitFrame {
-  isolation: isolate;
+:global(html[data-motion="off"]) .binaryFlow {
+  display: none;
 }
 
-.portraitFrame .portraitImage,
-.portraitFrame:hover .portraitImage {
-  filter: grayscale(0.85);
-  transition: filter 1s ease;
+:global(html[data-motion="off"]) .keyboard *,
+:global(html[data-motion="off"]) .portrait * {
+  animation: none !important;
+  transition: none !important;
 }
-
-.faceMask {
-  position: absolute;
-  top: 31%;
-  left: 31%;
-  width: 33%;
-  height: 34%;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  z-index: 2;
-  pointer-events: none;
-  backdrop-filter: blur(18px);
-  background: #252321;
-  transition:
-    opacity 0.9s ease,
-    filter 0.9s ease;
-}
-
-.glitchStrip {
-  display: block;
-  flex: 1;
-  width: 140%;
-  margin-left: -20%;
-  background: repeating-linear-gradient(
-    90deg,
-    #242321 0 12px,
-    #77736b 12px 25px,
-    #b6b0a5 25px 40px,
-    #45413d 40px 53px
-  );
-  animation: identityGlitch 2.8s steps(5) infinite;
-  transition:
-    opacity 0.6s ease,
-    transform 0.8s ease;
-}
-
-.glitchStrip:nth-child(3n) {
-  background: repeating-linear-gradient(
-    90deg,
-    #171717 0 25px,
-    #c6bfb0 25px 36px,
-    #8d3039 36px 43px,
-    #54514c 43px 65px
-  );
-}
-
-@keyframes identityGlitch {
-  0%, 100% {
-    transform: translateX(0);
-  }
-
-  25% {
-    transform: translateX(9%);
-  }
-
-  50% {
-    transform: translateX(-8%);
-  }
-
-  75% {
-    transform: translateX(4%);
-  }
-}
-
-.revealed .faceMask {
-  opacity: 0;
-  filter: blur(10px);
-}
-
-.revealed .glitchStrip {
-  opacity: 0;
-  animation: none;
-  transform: translateX(70%);
-}
-
-.revealed .glitchStrip:nth-child(even) {
-  transform: translateX(-70%);
-}
-
-.portraitFrame.revealed .portraitImage {
-  filter: none;
-}
-
-.portraitLabel {
-  z-index: 3;
-}
-
-.revealButton {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: transparent;
-  color: inherit;
-  border: 0;
-  border-bottom: 1px solid currentColor;
-  padding: 16px 0;
-  font: inherit;
-  font-size: 13px;
-  letter-spacing: 1px;
-  cursor: pointer;
-}
-
-.revealButton:hover {
-  color: #b95059;
-}
-
-.revealButton:focus-visible {
-  outline: 2px solid #b95059;
-  outline-offset: 5px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .faceMask,
-  .glitchStrip {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
