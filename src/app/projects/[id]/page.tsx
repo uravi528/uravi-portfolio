@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -9,6 +10,261 @@ import styles from './project.module.css';
 
 type PageProps = {
   params: Promise<{ id: string }>;
+};
+
+type Story = {
+  intro: string;
+  question: string;
+  context: string;
+  demoTitle: string;
+  demoCaption: string;
+  highlights: {
+    value: string;
+    label: string;
+  }[];
+  steps: string[];
+  takeaway: string;
+};
+
+const stories: Record<string, Story> = {
+  'community-portal': {
+    intro:
+      'My first bot started with a spreadsheet and a question I kept hearing.',
+    question:
+      'Why was finding information so difficult?',
+    context:
+      'Our team already had the information people needed. But finding it meant opening spreadsheets, searching through records or messaging someone from the team. I wanted to make that easier.',
+    demoTitle: 'What if they could just ask?',
+    demoCaption:
+      'Try the bot using fictional community records.',
+    highlights: [
+      {
+        value: 'One chat',
+        label: 'Instead of searching through spreadsheets'
+      },
+      {
+        value: 'Existing data',
+        label: 'No additional database needed'
+      },
+      {
+        value: 'Self-service',
+        label: 'Information available without asking the team'
+      }
+    ],
+    steps: [
+      'Telegram',
+      'Apps Script',
+      'Google Sheets'
+    ],
+    takeaway:
+      'I knew the system. They didn’t.'
+  },
+
+  'undefined-thread': {
+    intro:
+      'A story about connection, uncertainty and the strange feeling of being understood by something that doesn’t know you.',
+    question:
+      'What happens when the interface becomes part of the story?',
+    context:
+      'I wanted the reader to experience uncertainty rather than simply read about it. Choices disappear, endings change, and the story begins to question the person interacting with it.',
+    demoTitle: 'Follow the thread.',
+    demoCaption:
+      'An interactive narrative built with Twine.',
+    highlights: [
+      {
+        value: 'You',
+        label: 'The reader becomes the protagonist'
+      },
+      {
+        value: 'Choices',
+        label: 'Not every decision leads where you expect'
+      },
+      {
+        value: 'Beyond',
+        label: 'The story continues past its apparent ending'
+      }
+    ],
+    steps: [
+      'February',
+      'March',
+      'April',
+      'May',
+      'Graduation',
+      'Beyond'
+    ],
+    takeaway:
+      'An interface can tell a story without saying a word.'
+  },
+
+  'digital-investigations': {
+    intro:
+      'Exploring the evidence left behind by ordinary digital activity.',
+    question:
+      'What does a file leave behind?',
+    context:
+      'I simulated a local file transfer and examined the traces it created. Instead of relying on a single artifact, I compared command histories, file metadata, network connections and hashes.',
+    demoTitle: 'Follow the evidence.',
+    demoCaption:
+      'A controlled investigation demonstration, not a real-world compromise.',
+    highlights: [
+      {
+        value: 'SHA-256',
+        label: 'Comparing file contents'
+      },
+      {
+        value: 'Metadata',
+        label: 'Understanding file activity'
+      },
+      {
+        value: 'History',
+        label: 'Reconstructing observed actions'
+      }
+    ],
+    steps: [
+      'Activity',
+      'Collect',
+      'Verify',
+      'Compare',
+      'Report'
+    ],
+    takeaway:
+      'Evidence tells us something. Not everything.'
+  },
+
+  'windows-pki': {
+    intro:
+      'Learning what happens behind the little lock in a browser.',
+    question:
+      'Encryption is one thing. But who are we trusting?',
+    context:
+      'Through certificate and HTTPS configuration exercises, I explored how a browser establishes trust in a server and why an encrypted connection alone does not establish identity.',
+    demoTitle: 'Would you trust this certificate?',
+    demoCaption:
+      'An educational certificate inspection exercise.',
+    highlights: [
+      {
+        value: '443',
+        label: 'HTTPS server binding'
+      },
+      {
+        value: 'TLS',
+        label: 'Protected communication'
+      },
+      {
+        value: 'Trust',
+        label: 'Validating the server identity'
+      }
+    ],
+    steps: [
+      'Certificate',
+      'Web server',
+      'Browser validation',
+      'Connection'
+    ],
+    takeaway:
+      'A secure connection still needs a trusted identity.'
+  },
+
+  'network-analysis': {
+    intro:
+      'Understanding network behavior through observations, numbers and a little skepticism.',
+    question:
+      'How much can we learn without capturing packets?',
+    context:
+      'I used basic network diagnostics and a separate supplied traffic dataset to examine connectivity, protocol distribution and traffic volume. The challenge was understanding what those observations could actually support.',
+    demoTitle: 'Look closer at the traffic.',
+    demoCaption:
+      'Explore findings from the supplied dataset.',
+    highlights: [
+      {
+        value: '300',
+        label: 'Traffic records examined'
+      },
+      {
+        value: '70.33%',
+        label: 'Records using TCP'
+      },
+      {
+        value: '23.67%',
+        label: 'Records using UDP'
+      }
+    ],
+    steps: [
+      'Observe',
+      'Organize',
+      'Visualize',
+      'Interpret'
+    ],
+    takeaway:
+      'Finding a pattern is not the same as finding its cause.'
+  },
+
+  'ai-model-evaluation': {
+    intro:
+      'My first professional experience with AI taught me to question its answers.',
+    question:
+      'What makes an AI response good?',
+    context:
+      'During my time working in AI model testing, I learned to examine responses against specific requirements instead of judging them by how confident or polished they sounded.',
+    demoTitle: 'You be the evaluator.',
+    demoCaption:
+      'An independently created example using fictional evaluation material.',
+    highlights: [
+      {
+        value: 'Accuracy',
+        label: 'Is the information correct?'
+      },
+      {
+        value: 'Instructions',
+        label: 'Did it actually follow the request?'
+      },
+      {
+        value: 'Clarity',
+        label: 'Can someone understand the answer?'
+      }
+    ],
+    steps: [
+      'Prompt',
+      'Response',
+      'Evaluate',
+      'Explain'
+    ],
+    takeaway:
+      'A convincing answer is not necessarily a correct one.'
+  },
+
+  'hueman-gallery': {
+    intro:
+      'A place where my interest in technology meets my love for photography.',
+    question:
+      'How do we preserve the human behind a photograph?',
+    context:
+      'HUEMAN began as a photography project. Building its digital experience gave me another way to think about storytelling, presentation and how people connect with their own memories.',
+    demoTitle: 'The human experience.',
+    demoCaption:
+      'Photography, storytelling and an evolving digital platform.',
+    highlights: [
+      {
+        value: 'People',
+        label: 'At the center of every story'
+      },
+      {
+        value: 'Photography',
+        label: 'Preserving moments'
+      },
+      {
+        value: 'Technology',
+        label: 'Supporting the creative process'
+      }
+    ],
+    steps: [
+      'Capture',
+      'Curate',
+      'Share'
+    ],
+    takeaway:
+      'The technology should never overshadow the person.'
+  }
 };
 
 export function generateStaticParams() {
@@ -24,9 +280,7 @@ export async function generateMetadata({
   const project = getProject(id);
 
   if (!project) {
-    return {
-      title: 'Project not found'
-    };
+    return { title: 'Project not found' };
   }
 
   return {
@@ -35,264 +289,27 @@ export async function generateMetadata({
   };
 }
 
-const architectures: Record<
-  string,
-  {
-    title: string;
-    description: string;
-    nodes: {
-      name: string;
-      detail: string;
-    }[];
-  }
-> = {
-  'community-portal': {
-    title: 'From conversation to information',
-    description:
-      'A simplified representation of the application architecture. No private infrastructure identifiers are displayed.',
-    nodes: [
-      {
-        name: 'Community member',
-        detail: 'Telegram messages and inline interactions'
-      },
-      {
-        name: 'Telegram Bot API',
-        detail: 'HTTPS webhook and message delivery'
-      },
-      {
-        name: 'Google Apps Script',
-        detail: 'Request routing, state and application logic'
-      },
-      {
-        name: 'Google Sheets',
-        detail: 'Existing records and individual preferences'
-      },
-      {
-        name: 'Scheduled triggers',
-        detail: 'Reminders, reporting and automated workflows'
-      }
-    ]
-  },
-
-  'undefined-thread': {
-    title: 'The structure of uncertainty',
-    description:
-      'A conceptual view of the narrative progression. The actual experience contains branching interactions and unexpected transitions.',
-    nodes: [
-      {
-        name: 'February',
-        detail: 'Entering the experience'
-      },
-      {
-        name: 'March',
-        detail: 'The narrative develops'
-      },
-      {
-        name: 'April',
-        detail: 'Connections and uncertainty'
-      },
-      {
-        name: 'May',
-        detail: 'Approaching a transition'
-      },
-      {
-        name: 'Graduation',
-        detail: 'An apparent conclusion'
-      },
-      {
-        name: 'Beyond',
-        detail: 'The experience continues'
-      }
-    ]
-  },
-
-  'digital-investigations': {
-    title: 'From activity to evidence',
-    description:
-      'A conceptual investigation workflow emphasizing corroboration and responsible interpretation.',
-    nodes: [
-      {
-        name: 'Simulated activity',
-        detail: 'Controlled local file transfer'
-      },
-      {
-        name: 'Artifact collection',
-        detail: 'Files, histories, timestamps and connections'
-      },
-      {
-        name: 'Integrity verification',
-        detail: 'SHA-256 file-content comparisons'
-      },
-      {
-        name: 'Corroboration',
-        detail: 'Compare observations across artifacts'
-      },
-      {
-        name: 'Investigation report',
-        detail: 'Findings, uncertainty and limitations'
-      }
-    ]
-  },
-
-  'windows-pki': {
-    title: 'How digital trust is established',
-    description:
-      'A simplified certificate trust model. This diagram is educational and does not represent a production certificate authority.',
-    nodes: [
-      {
-        name: 'Certificate authority',
-        detail: 'Trusted certificate issuer'
-      },
-      {
-        name: 'Server certificate',
-        detail: 'Public key and server identity'
-      },
-      {
-        name: 'Web server',
-        detail: 'HTTPS binding and protected private key'
-      },
-      {
-        name: 'Client validation',
-        detail: 'Identity, validity and issuer trust'
-      },
-      {
-        name: 'TLS connection',
-        detail: 'Authenticated and encrypted communication'
-      }
-    ]
-  },
-
-  'network-analysis': {
-    title: 'Observations before conclusions',
-    description:
-      'Live diagnostic observations and the supplied traffic dataset were separate sources of evidence.',
-    nodes: [
-      {
-        name: 'Live diagnostics',
-        detail: 'ipconfig, ping and traceroute'
-      },
-      {
-        name: 'Supplied dataset',
-        detail: '300 independent traffic records'
-      },
-      {
-        name: 'Data organization',
-        detail: 'Protocol counts and recorded byte volumes'
-      },
-      {
-        name: 'Visualization',
-        detail: 'Excel charts and interval comparisons'
-      },
-      {
-        name: 'Interpretation',
-        detail: 'Supported findings and evidence limitations'
-      }
-    ]
-  },
-
-  'ai-model-evaluation': {
-    title: 'An evaluation workflow',
-    description:
-      'An independently designed educational model of AI evaluation, not a reproduction of proprietary professional workflows.',
-    nodes: [
-      {
-        name: 'Task requirements',
-        detail: 'Identify the intended outcome'
-      },
-      {
-        name: 'Model response',
-        detail: 'Examine the generated output'
-      },
-      {
-        name: 'Evaluation criteria',
-        detail: 'Assess separate dimensions of quality'
-      },
-      {
-        name: 'Critical analysis',
-        detail: 'Identify errors and inconsistencies'
-      },
-      {
-        name: 'Evaluation rationale',
-        detail: 'Communicate the assessment clearly'
-      }
-    ]
-  },
-
-  'hueman-gallery': {
-    title: 'Technology supporting creativity',
-    description:
-      'A conceptual platform architecture combining existing gallery infrastructure with planned client and Studio functionality.',
-    nodes: [
-      {
-        name: 'Public experience',
-        detail: 'Photography stories and discovery'
-      },
-      {
-        name: 'Client experience',
-        detail: 'Galleries and planned collaboration tools'
-      },
-      {
-        name: 'React application',
-        detail: 'TypeScript interfaces and workflows'
-      },
-      {
-        name: 'Supabase',
-        detail: 'Application data, authentication and media'
-      },
-      {
-        name: 'Photographer Studio',
-        detail: 'Planned content and client management'
-      }
-    ]
-  }
-};
-
-function Architecture({ id }: { id: string }) {
-  const architecture = architectures[id];
-
-  if (!architecture) return null;
-
-  return (
-    <figure className={styles.architecture}>
-      <figcaption className={styles.diagramHeading}>
-        <span>CONCEPTUAL DIAGRAM</span>
-        <h3>{architecture.title}</h3>
-        <p>{architecture.description}</p>
-      </figcaption>
-
-      <ol className={styles.flow}>
-        {architecture.nodes.map((node, index) => (
-          <li
-            className={styles.flowItem}
-            key={node.name}
-          >
-            <span className={styles.nodeNumber}>
-              {String(index + 1).padStart(2, '0')}
-            </span>
-
-            <div className={styles.nodeContent}>
-              <strong>{node.name}</strong>
-              <span>{node.detail}</span>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </figure>
-  );
-}
-
-function SectionLabel({
-  number,
+function Expandable({
+  title,
   children
 }: {
-  number: string;
+  title: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className={styles.sectionLabel}>
-      <span>{number}</span>
-      <span>{children}</span>
-    </div>
+    <details className={styles.expandable}>
+      <summary>
+        <span>{title}</span>
+        <span
+          className={styles.expandIcon}
+          aria-hidden="true"
+        />
+      </summary>
+
+      <div className={styles.expandedContent}>
+        {children}
+      </div>
+    </details>
   );
 }
 
@@ -306,572 +323,288 @@ export default async function ProjectPage({
     notFound();
   }
 
-  const projectIndex = archive.findIndex(
+  const story: Story = stories[id] ?? {
+    intro: project.subtitle,
+    question: 'About this project',
+    context: project.summary,
+    demoTitle: 'Explore the project',
+    demoCaption: '',
+    highlights: [],
+    steps: [],
+    takeaway: project.lessons[0] ?? ''
+  };
+
+  const index = archive.findIndex(
     item => item.id === id
   );
 
   const nextProject =
-    archive[(projectIndex + 1) % archive.length];
+    archive[(index + 1) % archive.length];
 
-  const relatedProjects = archive
-    .filter(item => item.id !== id)
-    .sort(
-      (a, b) =>
-        Number(b.kind === project.kind) -
-        Number(a.kind === project.kind)
-    )
-    .slice(0, 3);
-
-  const projectNumber = String(
-    projectIndex + 1
-  ).padStart(2, '0');
-
- 
-const chapters = [
-  {
-    id: 'overview',
-    label: 'Overview'
-  },
-  {
-    id: 'development',
-    label: 'The process'
-  },
-  {
-    id: 'architecture',
-    label: 'Architecture'
-  },
-  {
-    id: 'experience',
-    label: 'Explore the project'
-  },
-  {
-    id: 'technical',
-    label: 'Technical details'
-  },
-  {
-    id: 'evidence',
-    label: 'Development evidence'
-  },
-  {
-    id: 'responsibility',
-    label: 'Design & responsibility'
-  },
-  {
-    id: 'reflection',
-    label: 'Personal reflection'
-  },
-  {
-    id: 'lessons',
-    label: 'What I learned'
-  },
-  {
-    id: 'limitations',
-    label: 'Limitations'
-  },
-  {
-    id: 'next',
-    label: 'What comes next'
-  }
-];
-
+  const tools = project.tools
+    .split('·')
+    .map(tool => tool.trim())
+    .filter(Boolean);
 
   return (
-    <main className={styles.projectPage}>
+    <main
+      className={styles.projectPage}
+      data-project={id}
+    >
       <a
         href="#case-study-content"
         className={styles.skipLink}
       >
-        Skip to case study
+        Skip to project
       </a>
 
       <div className={styles.topBar}>
-        <Link
-          href="/work"
-          className={styles.backLink}
-        >
-          <span aria-hidden="true">←</span>
-          Back to archive
+        <Link href="/work">
+          All work
         </Link>
 
-        <span className={styles.archiveIndex}>
-          UP / WORK / {projectNumber}
-        </span>
+        <span>{project.date}</span>
       </div>
 
       <header className={styles.hero}>
         <div className={styles.heroMain}>
-          <p className={styles.eyebrow}>
-            {project.kind} / {project.date}
-          </p>
-
-          <p className={styles.projectSubtitle}>
-            {project.subtitle}
+          <p className={styles.category}>
+            {project.kind}
           </p>
 
           <h1>{project.title}</h1>
 
-          <p className={styles.heroSummary}>
-            {project.summary}
+          <p className={styles.intro}>
+            {story.intro}
           </p>
 
-          <div className={styles.heroActions}>
+          {project.external && (
             <a
-              href="#development"
-              className={styles.primaryLink}
+              href={project.external}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.projectLink}
             >
-              Read the case study
-              <span aria-hidden="true">↓</span>
+              Visit project
             </a>
+          )}
+        </div>
 
-            {project.external ? (
-              <a
-                href={project.external}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.secondaryLink}
-              >
-                Visit project
-                <span aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <a
-                href="#experience"
-                className={styles.secondaryLink}
-              >
-                Explore project
-                <span aria-hidden="true">↗</span>
-              </a>
-            )}
+        <dl className={styles.metadata}>
+          <div>
+            <dt>Role</dt>
+            <dd>{project.role}</dd>
           </div>
-        </div>
 
-        <div
-          className={styles.heroNumber}
-          aria-hidden="true"
-        >
-          {projectNumber}
-        </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>
+              {tools.map(tool => (
+                <span key={tool}>{tool}</span>
+              ))}
+            </dd>
+          </div>
+
+          <div>
+            <dt>Status</dt>
+            <dd>{project.status}</dd>
+          </div>
+        </dl>
       </header>
 
-      <dl className={styles.metadata}>
-        <div>
-          <dt>MY ROLE</dt>
-          <dd>{project.role}</dd>
-        </div>
+      <article
+        id="case-study-content"
+        tabIndex={-1}
+        className={styles.content}
+      >
+        <section className={styles.showcase}>
+          <div className={styles.preview}>
+            <ProjectPreview id={id} />
+          </div>
 
-        <div>
-          <dt>ENVIRONMENT</dt>
-          <dd>{project.environment}</dd>
-        </div>
+          <p className={styles.caption}>
+            {story.demoCaption}
+          </p>
+        </section>
 
-        <div>
-          <dt>STATUS</dt>
-          <dd>{project.status}</dd>
-        </div>
-
-        <div>
-          <dt>DISCIPLINE</dt>
-          <dd>{project.kind}</dd>
-        </div>
-      </dl>
-
-      <div className={styles.layout}>
-        <aside className={styles.sidebar}>
-          <nav
-            className={styles.chapterNav}
-            aria-label="Case study chapters"
-          >
-            <p>IN THIS CASE STUDY</p>
-
-            {chapters.map((chapter, index) => (
-              <a
-                key={chapter.id}
-                href={`#${chapter.id}`}
-              >
-                <span>
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-
-                {chapter.label}
-              </a>
-            ))}
-          </nav>
-        </aside>
-
-        <article
-          id="case-study-content"
-          className={styles.content}
-          tabIndex={-1}
+        <section
+          className={`${styles.context} ${styles.reveal}`}
         >
+          <h2>{story.question}</h2>
+
+          <p>{story.context}</p>
+        </section>
+
+        {story.highlights.length > 0 && (
           <section
-            id="overview"
-            className={styles.section}
+            aria-label="Project highlights"
+            className={`${styles.highlights} ${styles.reveal}`}
           >
-            <SectionLabel number="01">
-              THE OVERVIEW
-            </SectionLabel>
-
-            <h2>Where it began.</h2>
-
-            <p className={styles.lead}>
-              {project.detail}
-            </p>
-
-            <div className={styles.tools}>
-              {project.tools.split('·').map(tool => (
-                <span key={tool.trim()}>
-                  {tool.trim()}
-                </span>
-              ))}
-            </div>
-          </section>
-
-          <section
-            id="development"
-            className={styles.section}
-          >
-            <SectionLabel number="02">
-              THE PROCESS
-            </SectionLabel>
-
-            <h2>Behind the project.</h2>
-
-            <div className={styles.storyChapters}>
-              {project.sections.map(
-                (section, index) => (
-                  <section
-                    key={section.title}
-                    className={styles.storyChapter}
-                  >
-                    <span
-                      className={styles.chapterNumber}
-                    >
-                      {String(index + 1).padStart(
-                        2,
-                        '0'
-                      )}
-                    </span>
-
-                    <div>
-                      <h3>{section.title}</h3>
-
-                      <p>{section.text}</p>
-
-                      {section.points && (
-                        <ul
-                          className={styles.pointList}
-                        >
-                          {section.points.map(point => (
-                            <li key={point}>
-                              {point}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  </section>
-                )
-              )}
-            </div>
-          </section>
-
-          <section
-            id="architecture"
-            className={styles.section}
-          >
-            <SectionLabel number="03">
-              UNDER THE HOOD
-            </SectionLabel>
-
-            <h2>How it comes together.</h2>
-
-            <Architecture id={project.id} />
-          </section>
-
-          <section
-            id="experience"
-            className={styles.section}
-          >
-            <SectionLabel number="04">
-              INTERACTIVE EXPERIENCE
-            </SectionLabel>
-
-            <h2>Explore it yourself.</h2>
-
-            <p>
-              {id === 'undefined-thread'
-                ? 'Experience the interactive narrative and explore its relationship between reader, story and interface.'
-                : 'Explore an educational representation of the project. Demonstrations are separate from private or production systems.'}
-            </p>
-
-            <div className={styles.preview}>
-              <ProjectPreview id={project.id} />
-            </div>
-          </section>
-
-          <section
-            id="technical"
-            className={styles.section}
-          >
-            <SectionLabel number="05">
-              TECHNICAL BREAKDOWN
-            </SectionLabel>
-
-            <h2>The technology behind it.</h2>
-
-            <div className={styles.technicalGrid}>
-              {project.technical.map(
-                (item, index) => (
-                  <div
-                    className={styles.technicalCard}
-                    key={item.name}
-                  >
-                    <span>
-                      TECH /{' '}
-                      {String(index + 1).padStart(
-                        2,
-                        '0'
-                      )}
-                    </span>
-
-                    <h3>{item.name}</h3>
-
-                    <p>{item.description}</p>
-                  </div>
-                )
-              )}
-            </div>
-          </section>
-
-         
-<section
-  id="evidence"
-  className={styles.section}
->
-  <SectionLabel number="06">
-    DEVELOPMENT EVIDENCE
-  </SectionLabel>
-
-  <ProjectEvidence id={project.id} />
-</section>
-
-<section
-  id="responsibility"
-  className={styles.section}
->
-
-            <SectionLabel number="07">
-              DESIGN & RESPONSIBILITY
-            </SectionLabel>
-
-            <h2>Thinking beyond functionality.</h2>
-
-            <div
-              className={styles.responsibilityGrid}
-            >
+            {story.highlights.map(item => (
               <div
-                className={styles.responsibilityCard}
+                className={styles.highlight}
+                key={item.value}
               >
-                <span>01 / HUMAN-CENTERED DESIGN</span>
-
-                <h3>Accessibility</h3>
-
-                <p>{project.accessibility}</p>
+                <strong>{item.value}</strong>
+                <p>{item.label}</p>
               </div>
-
-              <div
-                className={styles.responsibilityCard}
-              >
-                <span>02 / INFORMATION RESPONSIBILITY</span>
-
-                <h3>Confidentiality</h3>
-
-                <p>{project.confidentiality}</p>
-              </div>
-            </div>
+            ))}
           </section>
+        )}
 
+        {story.steps.length > 0 && (
           <section
-            id="reflection"
-            className={styles.section}
+            className={`${styles.workflow} ${styles.reveal}`}
           >
-            <SectionLabel number="08">
-              A PERSONAL NOTE
-            </SectionLabel>
-
-            <div className={styles.reflection}>
-              <span className={styles.noteLabel}>
-                FROM MY NOTEBOOK
-              </span>
-
-              <h2>Looking back.</h2>
-
-              {project.reflection.map(
-                (paragraph, index) => (
-                  <p key={index}>
-                    {paragraph}
-                  </p>
-                )
-              )}
-
-              <div className={styles.signature}>
-                — Uravi
-              </div>
-            </div>
-          </section>
-
-          <section
-            id="lessons"
-            className={styles.section}
-          >
-            <SectionLabel number="09">
-              TAKEAWAYS
-            </SectionLabel>
-
-            <h2>What stayed with me.</h2>
-
-            <ol className={styles.lessonList}>
-              {project.lessons.map(
-                (lesson, index) => (
-                  <li key={lesson}>
-                    <span>
-                      {String(index + 1).padStart(
-                        2,
-                        '0'
-                      )}
-                    </span>
-
-                    <p>{lesson}</p>
-                  </li>
-                )
-              )}
-            </ol>
-          </section>
-
-          <section
-            id="limitations"
-            className={styles.section}
-          >
-            <SectionLabel number="10">
-              TRANSPARENCY
-            </SectionLabel>
-
-            <h2>What this project does not claim.</h2>
-
-            <p>
-              Understanding the limitations of a
-              project is part of understanding
-              the project itself.
-            </p>
-
-            <ul className={styles.limitations}>
-              {project.limitations.map(
-                limitation => (
-                  <li key={limitation}>
-                    {limitation}
-                  </li>
-                )
-              )}
-            </ul>
-          </section>
-
-          <section
-            id="next"
-            className={styles.section}
-          >
-            <SectionLabel number="11">
-              CONTINUING THE JOURNEY
-            </SectionLabel>
-
             <h2>
-              If I were to take this further.
+              {id === 'undefined-thread'
+                ? 'Through the months'
+                : 'A closer look'}
             </h2>
 
-            <div className={styles.roadmap}>
-              {project.next.map(
-                (item, index) => (
-                  <div
-                    key={item}
-                    className={styles.roadmapItem}
-                  >
-                    <span
-                      className={styles.roadmapNumber}
-                    >
-                      {String(index + 1).padStart(
-                        2,
-                        '0'
-                      )}
-                    </span>
+            <ol className={styles.steps}>
+              {story.steps.map(step => (
+                <li key={step}>
+                  <span className={styles.stepDot} />
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
 
-                    <p>{item}</p>
-                  </div>
-                )
-              )}
-            </div>
-
-            <p className={styles.futureNote}>
-              These are proposed improvements
-              and future research directions,
-              not claims of completed functionality.
+            <p className={styles.caption}>
+              Simplified conceptual overview
             </p>
           </section>
-        </article>
-      </div>
+        )}
 
-      <section className={styles.related}>
-        <p className={styles.eyebrow}>
-          CONTINUE EXPLORING
-        </p>
+        <section
+          className={`${styles.evidence} ${styles.reveal}`}
+        >
+          <h2>Behind the scenes</h2>
 
-        <h2>Other things I&apos;ve explored.</h2>
+          <ProjectEvidence id={id} />
+        </section>
 
-        <div className={styles.relatedGrid}>
-          {relatedProjects.map(item => (
-            <Link
-              href={`/projects/${item.id}`}
-              key={item.id}
-              className={styles.relatedCard}
-            >
-              <span>
-                {item.kind} / {item.date}
-              </span>
+        <section
+          className={`${styles.takeaway} ${styles.reveal}`}
+        >
+          <p>Something that stayed with me</p>
 
-              <h3>{item.title}</h3>
+          <h2>{story.takeaway}</h2>
+        </section>
 
-              <p>{item.summary}</p>
+        <section
+          className={`${styles.reflection} ${styles.reveal}`}
+        >
+          <h2>A personal note.</h2>
 
-              <span
-                className={styles.relatedArrow}
-                aria-hidden="true"
-              >
-                ↗
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+          {project.reflection
+            .slice(0, 1)
+            .map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
 
-      <Link
-        href={`/projects/${nextProject.id}`}
-        className={styles.nextProject}
-      >
-        <div>
-          <span>NEXT IN THE ARCHIVE</span>
+          {project.reflection.length > 1 && (
+            <Expandable title="More thoughts">
+              {project.reflection
+                .slice(1)
+                .map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
+            </Expandable>
+          )}
 
-          <h2>{nextProject.title}</h2>
-        </div>
+          <span className={styles.signature}>
+            Uravi
+          </span>
+        </section>
 
-        <span aria-hidden="true">→</span>
-      </Link>
+        <section className={styles.documentation}>
+          <h2>For the curious.</h2>
+
+          <Expandable title="The development process">
+            <p>{project.detail}</p>
+
+            {project.sections.map(section => (
+              <div key={section.title}>
+                <h3>{section.title}</h3>
+
+                <p>{section.text}</p>
+
+                {section.points && (
+                  <ul>
+                    {section.points.map(point => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </Expandable>
+
+          <Expandable title="Technical details">
+            <p>{project.environment}</p>
+
+            {project.technical.map(item => (
+              <div key={item.name}>
+                <h3>{item.name}</h3>
+                <p>{item.description}</p>
+              </div>
+            ))}
+          </Expandable>
+
+          <Expandable title="Accessibility and privacy">
+            <h3>Accessibility</h3>
+            <p>{project.accessibility}</p>
+
+            <h3>Confidentiality</h3>
+            <p>{project.confidentiality}</p>
+          </Expandable>
+
+          <Expandable title="What I learned">
+            <ul>
+              {project.lessons.map(lesson => (
+                <li key={lesson}>{lesson}</li>
+              ))}
+            </ul>
+          </Expandable>
+
+          <Expandable title="Limitations">
+            <ul>
+              {project.limitations.map(item => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Expandable>
+
+          <Expandable title="Ideas for the future">
+            <ul>
+              {project.next.map(item => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+
+            <p>
+              These are proposed improvements,
+              not completed features.
+            </p>
+          </Expandable>
+        </section>
+      </article>
 
       <footer className={styles.footer}>
-        <span>
-          An evolving archive of curiosity,
-          creativity, and purpose.
-        </span>
+        {nextProject && nextProject.id !== id && (
+          <Link
+            href={`/projects/${nextProject.id}`}
+            className={styles.nextProject}
+          >
+            <span>Up next</span>
+            <h2>{nextProject.title}</h2>
+          </Link>
+        )}
 
         <Link href="/work">
-          All projects ↗
+          Browse all work
         </Link>
       </footer>
     </main>
