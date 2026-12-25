@@ -532,3 +532,143 @@ html[data-motion="off"] *::after {
     outline: 2px solid Highlight;
   }
 }
+
+
+/* ===================================
+   PORTFOLIO — PLAYFUL LETTER ANIMATION
+   =================================== */
+
+.home-portfolio-word.portfolio-bounce {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, .8vw, 12px);
+  margin: 35px auto 0;
+  padding: 12px 0;
+  font-family: var(--portfolio-sans, sans-serif);
+  font-size: clamp(22px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: .025em;
+  line-height: 1.2;
+  color: var(--portfolio-text);
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+.portfolio-bounce > span {
+  display: inline-block;
+  transform-origin: center bottom;
+  animation: portfolio-letter-bounce
+    .85s cubic-bezier(.22,.68,.36,1)
+    both;
+  transition:
+    transform .25s ease,
+    color .25s ease;
+}
+
+.portfolio-bounce > span:nth-child(3n) {
+  --letter-tilt: -12deg;
+}
+
+.portfolio-bounce > span:nth-child(3n + 1) {
+  --letter-tilt: 12deg;
+}
+
+.portfolio-bounce > span:nth-child(3n + 2) {
+  --letter-tilt: -6deg;
+}
+
+@keyframes portfolio-letter-bounce {
+  0% {
+    opacity: 0;
+    transform:
+      translateY(-65px)
+      rotate(var(--letter-tilt, 0deg))
+      scale(.65);
+  }
+
+  35% {
+    opacity: 1;
+    transform:
+      translateY(0)
+      rotate(0)
+      scale(1.15, .8);
+  }
+
+  55% {
+    transform:
+      translateY(-17px)
+      rotate(-4deg)
+      scale(.95, 1.08);
+  }
+
+  72% {
+    transform:
+      translateY(0)
+      rotate(2deg)
+      scale(1.06, .95);
+  }
+
+  86% {
+    transform:
+      translateY(-5px)
+      rotate(0)
+      scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform:
+      translateY(0)
+      rotate(0)
+      scale(1);
+  }
+}
+
+@media (hover: hover) {
+  .portfolio-bounce > span:hover {
+    transform: translateY(-9px) rotate(-5deg);
+    color: var(--portfolio-accent);
+  }
+}
+
+/* Photography cover link */
+
+.home-photo-cover {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.home-photo-cover:focus-visible {
+  outline: 3px solid var(--portfolio-accent);
+  outline-offset: 6px;
+}
+
+.home-photo-cover img {
+  transition: filter .35s ease;
+}
+
+.home-photo-cover:hover img {
+  filter: brightness(1.06);
+}
+
+/* Accessible animation alternative */
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-bounce > span {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+html[data-motion="off"] .portfolio-bounce > span {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
