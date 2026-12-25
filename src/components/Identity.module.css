@@ -790,3 +790,22 @@
   text-shadow: none !important;
 }
 
+
+.keyboardComposition {
+  position: relative;
+}
+
+.binaryFlow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 35px;
+  margin: 0;
+}
+
+.keyboard {
+  padding-bottom: 12px;
+}
+
+
