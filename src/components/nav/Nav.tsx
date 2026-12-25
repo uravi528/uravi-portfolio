@@ -1,3 +1,206 @@
-'use client';import Link from 'next/link';import {usePathname} from 'next/navigation';import {useEffect,useState} from 'react';
-const links=[['/','Home','⌂','home'],['/about','About','◎','about'],['/work','Work','▤','work'],['/notes','Notes','✎','notes'],['/photography','Photos','▧','photography'],['/contact','Contact','✉','contact']];
-export function Nav(){const path=usePathname();const [dark,D]=useState(false);const [quiet,Q]=useState(false);const [section,S]=useState('home');useEffect(()=>{const d=localStorage.getItem('theme')??'dark';D(d==='dark');document.documentElement.dataset.theme=d;const q=localStorage.getItem('motion')==='off';Q(q);document.documentElement.dataset.motion=q?'off':'on'},[]);useEffect(()=>{if(path!=='/')return;const update=()=>{let active='home';for(const l of links){const el=document.getElementById(l[3]);if(el&&el.getBoundingClientRect().top<innerHeight*.42)active=l[3]}S(active)};update();window.addEventListener('scroll',update,{passive:true});return()=>window.removeEventListener('scroll',update)},[path]);return <><a className="skip" href="#main">Skip to content</a><nav className="nav-v2" aria-label="Main navigation"><Link href="/" aria-label="Home"><svg viewBox="0 0 50 50" width="36" height="36" fill="none" stroke="var(--color-rust)" strokeWidth="2"><path d="M3 4 C20 0 0 39 17 39 C34 39 14 5 31 5 C51 5 49 25 31 25 L31 46"/></svg></Link><div className="nav-links">{links.map(([href,label,icon,id])=><Link key={href} href={href} aria-current={(path==='/'?section===id:path===href||(href==='/work'&&path.startsWith('/projects/')))?'page':undefined}><span aria-hidden>{icon}</span> {label}</Link>)}</div><button className="theme-switch" aria-label="Dark mode" aria-pressed={dark} onClick={()=>{D(!dark);document.documentElement.dataset.theme=dark?'light':'dark';localStorage.setItem('theme',dark?'light':'dark')}}>{dark?'☀':'☾'}</button><a className="cv-link" href="/UraviPatel_Resume.pdf">CV / PDF</a><details className="nav-settings"><summary aria-label="Preferences">⚙</summary><button onClick={()=>{Q(!quiet);document.documentElement.dataset.motion=quiet?'on':'off';localStorage.setItem('motion',quiet?'on':'off')}}>Motion: {quiet?'reduced':'full'}</button><p>Appearance preferences are stored locally.</p></details></nav></>}
+
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import styles from './Nav.module.css';
+
+const links = [
+  ['/', 'Home'],
+  ['/about', 'About'],
+  ['/work', 'Work'],
+  ['/notes', 'Notebook'],
+  ['/photography', 'Photography'],
+  ['/contact', 'Contact'],
+];
+
+export function Nav() {
+  const path = usePathname();
+
+  const [dark, setDark] = useState(false);
+  const [quiet, setQuiet] = useState(false);
+  const [menu, setMenu] = useState(false);
+
+  useEffect(() => {
+    const theme = localStorage.getItem('theme');
+    const motion = localStorage.getItem('motion');
+
+    const isDark = theme === 'dark';
+
+    const isQuiet =
+      motion === 'off' ||
+      window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+
+    setDark(isDark);
+    setQuiet(isQuiet);
+
+    document.documentElement.dataset.theme =
+      isDark ? 'dark' : 'light';
+
+    document.documentElement.dataset.motion =
+      isQuiet ? 'off' : 'on';
+  }, []);
+
+  function toggleTheme() {
+    const next = !dark;
+    setDark(next);
+
+    document.documentElement.dataset.theme =
+      next ? 'dark' : 'light';
+
+    localStorage.setItem(
+      'theme',
+      next ? 'dark' : 'light'
+    );
+  }
+
+  function toggleMotion() {
+    const next = !quiet;
+    setQuiet(next);
+
+    document.documentElement.dataset.motion =
+      next ? 'off' : 'on';
+
+    localStorage.setItem(
+      'motion',
+      next ? 'off' : 'on'
+    );
+  }
+
+  return (
+    <>
+      <a
+        className={styles.skip}
+        href="#main"
+      >
+        Skip to content
+      </a>
+
+      <header
+        className={styles.header}
+        onKeyDown={event => {
+          if (event.key === 'Escape') {
+            setMenu(false);
+
+            const toggle =
+              document.getElementById('mobile-menu-toggle');
+
+            toggle?.focus();
+          }
+        }}
+      >
+        <nav
+          className={styles.nav}
+          aria-label="Main navigation"
+        >
+          <Link
+            href="/"
+            className={styles.logo}
+            aria-label="Uravi Patel, home"
+            onClick={() => setMenu(false)}
+          >
+            UP<span>.</span>
+          </Link>
+
+          <button
+            id="mobile-menu-toggle"
+            className={styles.menuToggle}
+            type="button"
+            aria-expanded={menu}
+            aria-controls="portfolio-navigation"
+            onClick={() => setMenu(!menu)}
+          >
+            {menu ? 'Close' : 'Menu'}
+          </button>
+
+          <div
+            id="portfolio-navigation"
+            className={`${styles.links} ${
+              menu ? styles.open : ''
+            }`}
+          >
+            {links.map(([href, label]) => {
+              const current =
+                path === href ||
+                (
+                  href === '/work' &&
+                  path.startsWith('/projects/')
+                );
+
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={
+                    current ? 'page' : undefined
+                  }
+                  onClick={() => setMenu(false)}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className={styles.controls}>
+            <a
+              className={styles.resume}
+              href="/UraviPatel_Resume.pdf"
+            >
+              Résumé
+            </a>
+
+            <button
+              type="button"
+              className={styles.theme}
+              aria-label="Dark appearance"
+              aria-pressed={dark}
+              onClick={toggleTheme}
+            >
+              <span aria-hidden="true">
+                {dark ? '☀' : '☾'}
+              </span>
+            </button>
+
+            <details className={styles.settings}>
+              <summary aria-label="Accessibility preferences">
+                <span aria-hidden="true">⚙</span>
+              </summary>
+
+              <div className={styles.preferences}>
+                <h2>Preferences</h2>
+
+                <label>
+                  <span>Reduce motion</span>
+
+                  <input
+                    type="checkbox"
+                    checked={quiet}
+                    onChange={toggleMotion}
+                  />
+                </label>
+
+                <label>
+                  <span>Dark appearance</span>
+
+                  <input
+                    type="checkbox"
+                    checked={dark}
+                    onChange={toggleTheme}
+                  />
+                </label>
+
+                <p>
+                  Preferences are saved on this device.
+                </p>
+              </div>
+            </details>
+          </div>
+        </nav>
+      </header>
+    </>
+  );
+}
